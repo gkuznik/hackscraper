@@ -1,0 +1,210 @@
+{:hackathons,
+ [
+   %{
+     name: "Critical Infrastructure Shield Hackathon Switzerland",
+     description: nil,
+     location: "Winterthur",
+     image: "https://events.eurodefense.tech/uploads/events/critical-infrastructure-shield-hackathon-switzerla/logo-0f9f4.webp",
+     url: "https://events.eurodefense.tech/events/critical-infra-shield-hackathon-switzerland",
+     start_date: ~U[2026-10-23 09:00:00Z],
+     end_date: ~U[2026-10-25 14:00:00Z]
+   },
+   %{
+     name: "EDTH Uni BW Munich",
+     description: nil,
+     location: "Munich",
+     image: "https://events.eurodefense.tech/uploads/events/edth-uni-bw-munich/logo-d589f.webp",
+     url: "https://events.eurodefense.tech/events/edth-uni-bw-munich",
+     start_date: ~U[2026-11-06 10:00:00Z],
+     end_date: ~U[2026-11-08 16:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon - Almere",
+     description: nil,
+     location: "Almere",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-almere/logo-1c612.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-almere",
+     start_date: ~U[2026-11-13 10:00:00Z],
+     end_date: ~U[2026-11-15 16:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon – Berlin",
+     description: nil,
+     location: "Berlin",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-berlin/logo-3ae0e.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-berlin",
+     start_date: ~U[2026-07-09 09:00:00Z],
+     end_date: ~U[2026-07-12 14:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon - Berlin",
+     description: nil,
+     location: "Berlin",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-berlin-2/logo-43488.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-berlin-2",
+     start_date: ~U[2026-11-27 09:00:00Z],
+     end_date: ~U[2026-11-29 16:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon - Bratislava",
+     description: nil,
+     location: "Bratislava",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-bratislava/logo-9d4af.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-bratislava",
+     start_date: ~U[2027-03-19 12:00:00Z],
+     end_date: ~U[2027-03-21 16:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon - Bucharest",
+     description: nil,
+     location: "Bucharest",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-bucharest/logo-4c2e3.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-bucharest",
+     start_date: ~U[2026-10-09 09:00:00Z],
+     end_date: ~U[2026-10-11 15:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon – Copenhagen",
+     description: nil,
+     location: "Copenhagen",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-copenhagen/logo-746b7.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-copenhagen",
+     start_date: ~U[2026-11-06 10:00:00Z],
+     end_date: ~U[2026-11-08 16:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon – Hamburg",
+     description: nil,
+     location: "Hamburg",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-hamburg/logo-5921e.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-hamburg",
+     start_date: ~U[2026-08-28 10:00:00Z],
+     end_date: ~U[2026-08-30 15:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon – Lisbon",
+     description: nil,
+     location: "Lisbon",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-lisbon/logo-6dac7.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-lisbon",
+     start_date: ~U[2026-11-06 10:00:00Z],
+     end_date: ~U[2026-11-08 16:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon - London",
+     description: nil,
+     location: "London, Design Centre, 27 Bagleys Ln, London",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-london/logo-464f5.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-london",
+     start_date: ~U[2026-06-26 11:00:00Z],
+     end_date: ~U[2026-06-28 16:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon - London",
+     description: nil,
+     location: "London",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-london-2/logo-2c091.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-london-2",
+     start_date: ~U[2026-10-02 09:00:00Z],
+     end_date: ~U[2026-10-04 13:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon - Munich",
+     description: nil,
+     location: "https://maps.app.goo.gl/jHjLwPTM2dARqeDp9",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-munich/logo-0eef4.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-munich",
+     start_date: ~U[2026-06-26 09:00:00Z],
+     end_date: ~U[2026-06-28 14:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon – Paris",
+     description: nil,
+     location: "Paris",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-paris/logo-4e59b.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-paris",
+     start_date: ~U[2026-06-12 10:00:00Z],
+     end_date: ~U[2026-06-14 15:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon – Paris",
+     description: nil,
+     location: "Paris",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-paris-2/logo-e4a27.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-paris-2",
+     start_date: ~U[2026-11-20 12:00:00Z],
+     end_date: ~U[2026-11-22 16:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon - Prague",
+     description: nil,
+     location: "Prague, Czech Republic",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-prague/logo-76d32.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-prague",
+     start_date: ~U[2026-05-15 10:00:00Z],
+     end_date: ~U[2026-05-17 15:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon - Prishtina",
+     description: nil,
+     location: "Prishtina",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-prishtina/logo-78046.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-prishtina",
+     start_date: ~U[2026-11-20 10:00:00Z],
+     end_date: ~U[2026-11-22 16:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon – Rome",
+     description: nil,
+     location: "Rome",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-rome/logo-ae101.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-rome",
+     start_date: ~U[2026-07-03 09:00:00Z],
+     end_date: ~U[2026-07-05 14:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon - Sofia",
+     description: nil,
+     location: "Sofia",
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-sofia/logo-fac8d.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-sofia",
+     start_date: ~U[2026-10-16 09:00:00Z],
+     end_date: ~U[2026-10-18 15:00:00Z]
+   },
+   %{
+     name: "European Defense Tech Hackathon – Warsaw",
+     description: nil,
+     location: nil,
+     image: "https://events.eurodefense.tech/uploads/events/european-defense-tech-hackathon-warsaw/logo-83e8c.webp",
+     url: "https://events.eurodefense.tech/events/european-defense-tech-hackathon-warsaw",
+     start_date: ~U[2026-06-19 09:00:00Z],
+     end_date: ~U[2026-06-21 14:00:00Z]
+   },
+   %{
+     name: "Korean Defense Tech Hackathon",
+     description: nil,
+     location: "Seoul",
+     image: "https://events.eurodefense.tech/uploads/events/korean-defense-tech-hackathon/logo-745c6.webp",
+     url: "https://events.eurodefense.tech/events/korean-defense-tech-hackathon",
+     start_date: ~U[2026-10-09 07:00:00Z],
+     end_date: ~U[2026-10-11 15:00:00Z]
+   },
+   %{
+     name: "Singapore Defense Tech Hackathon",
+     description: nil,
+     location: "Singapore",
+     image: "https://events.eurodefense.tech/uploads/events/singapore-defense-tech-hackathon/logo-bf303.webp",
+     url: "https://events.eurodefense.tech/events/singapore-defense-tech-hackathon",
+     start_date: ~U[2026-09-25 09:00:00Z],
+     end_date: ~U[2026-09-27 15:00:00Z]
+   },
+   %{
+     name: "Taiwan Defense Tech Hackathon",
+     description: nil,
+     location: "Taipei",
+     image: "https://events.eurodefense.tech/uploads/events/taiwan-defense-tech-hackathon/logo-797b9.webp",
+     url: "https://events.eurodefense.tech/events/taiwan-defense-tech-hackathon",
+     start_date: ~U[2026-10-02 09:00:00Z],
+     end_date: ~U[2026-10-04 13:00:00Z]
+   }
+ ]}
