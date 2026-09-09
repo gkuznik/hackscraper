@@ -49,7 +49,7 @@ defmodule HackScraper.Scrapers.Scheduled do
         changeset
 
       schedule ->
-        case Oban.Plugins.Cron.parse(schedule) do
+        case Oban.Cron.parse(schedule) do
           {:ok, _cron_expression} ->
             changeset
 

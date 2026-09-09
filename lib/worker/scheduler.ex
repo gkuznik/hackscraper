@@ -45,7 +45,7 @@ defmodule HackScraper.Worker.Scheduler do
   end
 
   def schedule_executions_for_period(%Scheduled{} = scraper) do
-    case Oban.Plugins.Cron.parse(scraper.schedule) do
+    case Oban.Cron.parse(scraper.schedule) do
       {:ok, cron_expression} ->
         now = DateTime.utc_now()
         end_time = DateTime.add(now, @schedule_days_ahead, :day)
