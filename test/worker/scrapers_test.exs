@@ -14,8 +14,8 @@ defmodule HackScraper.Worker.ScrapersTest do
       input: "test/worker/input/devpost.com.json"
     },
     %{
-      name: "Eurodefense Tech",
-      module: HackScraper.Worker.EurodefenseTech,
+      name: "Euro Defense Tech",
+      module: HackScraper.Worker.EuroDefenseTech,
       url: "https://events.eurodefense.tech/api/homepage",
       input: "test/worker/input/events.eurodefense.tech.json"
     },

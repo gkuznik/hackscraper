@@ -1,8 +1,8 @@
-defmodule HackScraper.Worker.EurodefenseTech do
+defmodule HackScraper.Worker.EuroDefenseTech do
   import HackScraper.Worker.Common
   require Logger
 
-  def scrape(%{"url" => url}) do
+  def scrape(%{"url" => url} = args) do
     Logger.info("Running Eurodefense scraper...")
 
     body = get!(url).body
@@ -52,7 +52,8 @@ defmodule HackScraper.Worker.EurodefenseTech do
           image: image,
           location: location,
           start_date: start_date,
-          end_date: end_date
+          end_date: end_date,
+          series_id: args["series_id"]
         }
       end)
 

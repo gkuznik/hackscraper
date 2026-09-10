@@ -20,8 +20,8 @@ defmodule HackScraper.Worker.Common do
        "https://devpost.com/api/hackathons?open_to[]=public&search=munich&status[]=upcoming&status[]=open"},
     "Direct" => {HackScraper.Worker.Direct, ""},
     "Dummy" => {HackScraper.Worker.Dummy, ""},
-    "Eurodefense Tech" =>
-      {HackScraper.Worker.EurodefenseTech, "https://events.eurodefense.tech/api/homepage"},
+    "Euro Defense Tech" =>
+      {HackScraper.Worker.EuroDefenseTech, "https://events.eurodefense.tech/api/homepage"},
     "Get Links" => {HackScraper.Worker.GetLinks, ""},
     "Huawei" => {HackScraper.Worker.Huawei, "https://huawei.agorize.com/api/v2/challenges"},
     "LabLab" => {HackScraper.Worker.LabLab, "https://lablab.ai/ai-hackathons"},
