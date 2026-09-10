@@ -24,7 +24,7 @@ defmodule HackScraperWeb.UserLive.Index do
     user = Accounts.get_user!(id)
     current_user = socket.assigns.current_user
 
-    if user.role > current_user.role do
+    if !HackScraper.Accounts.can_do?(current_user, user.role) do
       deny(socket) |> elem(1)
     else
       socket
@@ -55,7 +55,7 @@ defmodule HackScraperWeb.UserLive.Index do
     user = Accounts.get_user!(id)
     current_user = socket.assigns.current_user
 
-    if user.role > current_user.role do
+    if !HackScraper.Accounts.can_do?(current_user, user.role) do
       deny(socket)
     else
       {:ok, _} = Accounts.delete_user(user)

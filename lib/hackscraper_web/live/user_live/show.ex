@@ -11,7 +11,7 @@ defmodule HackScraperWeb.UserLive.Show do
     user = Accounts.get_user!(id)
     current_user = socket.assigns.current_user
 
-    if socket.assigns.live_action == :edit && user.role > current_user.role do
+    if socket.assigns.live_action == :edit && !HackScraper.Accounts.can_do?(current_user, user.role) do
       deny(socket)
     else
       {:noreply,

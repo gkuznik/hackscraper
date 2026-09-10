@@ -49,7 +49,7 @@ defmodule HackScraperWeb.HackathonLive.FormComponent do
         >
           <div class="w-4 h-4 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin">
           </div>
-          <span class="text-xs text-zinc-500">Gathering details from the URL ...</span>
+          <span class="text-xs text-zinc-500">Fetching details from URL...</span>
         </div>
 
         <div
@@ -120,7 +120,7 @@ defmodule HackScraperWeb.HackathonLive.FormComponent do
         <.input field={@form[:location]} type="textarea" rows="1" label="Location" />
 
         <div class="block p-3 text-sm bg-blue-50 rounded border">
-          Note: Date and time is in your local timezone.
+          Note: Date and time is treated as UTC.
         </div>
 
         <div :if={assigns[:date_hint]} class="block p-3 text-sm bg-blue-50 rounded border">

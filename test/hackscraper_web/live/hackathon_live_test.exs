@@ -338,7 +338,7 @@ defmodule HackScraperWeb.HackathonLiveTest do
         eventually(fn ->
           html = render(new_live)
 
-          if html =~ "Scraping URL information..." do
+          if html =~ "Fetching details from URL..." do
             Process.sleep(100)
             :retry
           else

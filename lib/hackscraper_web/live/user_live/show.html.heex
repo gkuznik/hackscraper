@@ -1,6 +1,6 @@
 <.header>
   User {@user.id}
-  <:actions :if={@current_user.role >= @user.role}>
+  <:actions :if={HackScraper.Accounts.can_do?(@current_user, @user.role)}>
     <.link tabindex="-1" patch={~p"/users/#{@user}/show/edit"} phx-click={JS.push_focus()}>
       <.button>Edit user</.button>
     </.link>

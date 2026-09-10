@@ -35,13 +35,13 @@
     <div class="sr-only">
       <.link navigate={~p"/users/#{user}"}>Show</.link>
     </div>
-    <.link :if={@current_user.role >= user.role} patch={~p"/users/#{user}/edit"} class="link">
+    <.link :if={HackScraper.Accounts.can_do?(@current_user, user.role)} patch={~p"/users/#{user}/edit"} class="link">
       Edit
     </.link>
   </:action>
   <:action :let={{id, user}}>
     <.link
-      :if={@current_user.role >= user.role}
+      :if={HackScraper.Accounts.can_do?(@current_user, user.role)}
       class="link"
       phx-click={JS.push("delete", value: %{id: user.id}) |> hide("##{id}")}
       data-confirm={"Delete user '#{user.name}'?"}
