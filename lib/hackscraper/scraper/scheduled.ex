@@ -1,15 +1,15 @@
 defmodule HackScraper.Scrapers.Scheduled do
   use Ecto.Schema
+  use Flop.Schema
   import Ecto.Changeset
 
-  @derive {
-    Flop.Schema,
+  @flop_options [
     filterable: [:text, :paused],
     sortable: [:worker, :name, :schedule],
     adapter_opts: [
       compound_fields: [text: [:name, :worker, :url]]
     ]
-  }
+  ]
 
   schema "scrapers" do
     field :name, :string

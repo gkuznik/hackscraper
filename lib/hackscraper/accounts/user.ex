@@ -1,15 +1,15 @@
 defmodule HackScraper.Accounts.User do
   use Ecto.Schema
+  use Flop.Schema
   import Ecto.Changeset
 
-  @derive {
-    Flop.Schema,
+  @flop_options [
     filterable: [:text, :role, :confirmed_at],
     sortable: [:name, :email, :confirmed_at],
     adapter_opts: [
       compound_fields: [text: [:name, :email]]
     ]
-  }
+  ]
 
   schema "users" do
     field :email, :string

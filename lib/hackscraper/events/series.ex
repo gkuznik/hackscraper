@@ -1,9 +1,9 @@
 defmodule HackScraper.Events.Series do
   use Ecto.Schema
+  use Flop.Schema
   import Ecto.Changeset
 
-  @derive {
-    Flop.Schema,
+  @flop_options [
     filterable: [:text, :image],
     sortable: [:name, :url],
     adapter_opts: [
@@ -11,7 +11,7 @@ defmodule HackScraper.Events.Series do
     ],
     max_limit: 30,
     default_limit: 15
-  }
+  ]
 
   schema "series" do
     field :name, :string

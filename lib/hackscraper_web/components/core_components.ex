@@ -687,7 +687,7 @@ defmodule HackScraperWeb.CoreComponents do
             value={@meta.page_size}
             type="number"
             min="1"
-            max={Flop.Schema.max_limit(struct(@meta.schema)) || Flop.get_option(:max_limit, [])}
+            max={Flop.get_option(:max_limit, for: @meta.schema) || Flop.get_option(:max_limit, [])}
           />
 
           <.button type="button" phx-click="clear-filter">

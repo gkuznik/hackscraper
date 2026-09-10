@@ -1,9 +1,9 @@
 defmodule HackScraper.Events.Hackathon do
   use Ecto.Schema
+  use Flop.Schema
   import Ecto.Changeset
 
-  @derive {
-    Flop.Schema,
+  @flop_options [
     filterable: [:text, :image],
     sortable: [:name, :start_date, :end_date],
     default_order: %{
@@ -15,7 +15,7 @@ defmodule HackScraper.Events.Hackathon do
     ],
     max_limit: 50,
     default_limit: 30
-  }
+  ]
 
   schema "hackathons" do
     field :name, :string

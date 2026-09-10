@@ -33,7 +33,7 @@ defmodule HackScraper.MixProject do
   defp deps do
     [
       {:bcrypt_elixir, "~> 3.0"},
-      {:phoenix, "~> 1.7.21"},
+      {:phoenix, "~> 1.8"},
       {:phoenix_ecto, "~> 4.5"},
       {:ecto_sql, "~> 3.10"},
       {:postgrex, ">= 0.0.0"},
@@ -42,7 +42,7 @@ defmodule HackScraper.MixProject do
       {:phoenix_live_view, "~> 1.0"},
       {:floki, ">= 0.30.0"},
       {:lazy_html, ">= 0.1.0", only: :test},
-      {:phoenix_live_dashboard, "~> 0.8.3"},
+      {:phoenix_live_dashboard, "~> 0.9.1"},
       {:esbuild, "~> 0.8", runtime: Mix.env() == :dev},
       {:tailwind, "~> 0.5", runtime: Mix.env() == :dev},
       {:heroicons,
@@ -58,13 +58,13 @@ defmodule HackScraper.MixProject do
       {:telemetry_metrics, "~> 1.0"},
       {:telemetry_poller, "~> 1.0"},
       {:jason, "~> 1.2"},
-      {:dns_cluster, "~> 0.2.0"},
+      {:dns_cluster, "~> 0.3.0"},
       {:bandit, "~> 1.5"},
-      {:flop, "~> 0.26.3"},
-      {:flop_phoenix, "~> 0.26.0"},
+      {:flop, "~> 0.29.0"},
+      {:flop_phoenix, "~> 0.27.0"},
       {:oban, "~> 2.19"},
       {:oban_web, "~> 2.11"},
-      {:req, "~> 0.6.0"},
+      {:req, "~> 0.7.4"},
       {:pythonx, "~> 0.4.0"},
       {:exposure, "~> 1.1", only: [:dev, :test]}
     ]

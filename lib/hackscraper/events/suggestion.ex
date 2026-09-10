@@ -1,9 +1,9 @@
 defmodule HackScraper.Events.Suggestion do
   use Ecto.Schema
+  use Flop.Schema
   import Ecto.Changeset
 
-  @derive {
-    Flop.Schema,
+  @flop_options [
     filterable: [:text, :image],
     sortable: [:name, :start_date, :end_date],
     adapter_opts: [
@@ -11,7 +11,7 @@ defmodule HackScraper.Events.Suggestion do
     ],
     max_limit: 50,
     default_limit: 30
-  }
+  ]
 
   schema "suggestions" do
     field :name, :string
