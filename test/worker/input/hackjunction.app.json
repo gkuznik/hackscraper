@@ -1,0 +1,345 @@
+{
+  "result": {
+    "data": {
+      "json": [
+        {
+          "id": 60,
+          "name": "Junction 2027 Pre-registration",
+          "slug": "junction2027-prere",
+          "description": "The biggest hackathon in Europe.\n\nTheme TBA\nPartners TBA\nLocation TBA\nPrizes TBA",
+          "eventType": "physical",
+          "allowMultipleSubmissions": false,
+          "isFeatured": false,
+          "hasGavelVoting": false,
+          "hasFinalistVoting": false,
+          "galleryOpen": false,
+          "maxTeamSize": 4,
+          "displayPriority": 0,
+          "eventStatus": "published",
+          "approved": true,
+          "meetingsEnabled": false,
+          "showScore": false,
+          "showFeedback": false,
+          "reviewAnyChallenge": false,
+          "physicalPeerReview": false,
+          "currentPeerReviewRound": null,
+          "displayTimezone": "Europe/Helsinki",
+          "coverImage": "https://res.cloudinary.com/hackjunction/image/upload/v1794762014/Admin/Images/pjpifsad0q8xysyfiubi.jpg",
+          "featureBannerImage": null,
+          "logo": null,
+          "registrationStartTime": "2026-11-15T00:00:00.000Z",
+          "registrationEndTime": "2027-07-01T00:00:00.000Z",
+          "startTime": "2027-11-12T16:00:00.000Z",
+          "submissionsStartTime": "2027-11-13T00:00:00.000Z",
+          "submissionsEndTime": "2027-11-14T10:00:00.000Z",
+          "reviewingStartTime": null,
+          "reviewingEndTime": null,
+          "endTime": "2027-11-14T18:00:00.000Z",
+          "newsletterLink": null,
+          "privacyLink": null,
+          "termsLink": null,
+          "faqLink": null,
+          "gavelBaseUrl": null,
+          "gavelAdminToken": null,
+          "createdAt": "2026-11-15 16:56:16.745325",
+          "updatedAt": "2026-11-15 17:03:07.504",
+          "contactPersonName": null,
+          "contactEmail": null,
+          "discordLink": null
+        },
+        {
+          "id": 45,
+          "name": "Junction 2026: European Tech Renaissance",
+          "slug": "junction-2026",
+          "description": "**48 hours. One question. Who moves the center of gravity?**\n\nJunction 2026 is Europe's largest hackathon, taking place November 13th to 15th in Helsinki, Finland. For 48 hours, thousands of the most ambitious builders, hackers, designers, and engineers from across Europe and beyond gather under one roof to build, learn, and prove what the next paradigm of technology looks like.\n\nThis year's theme is the **European Tech Renaissance**: a call to question the model we have inherited and to build the one that comes next.\n\n€300 & €100 travel grants applications have been closed for international participants.\n\n---\n\n## The Idea\n\nEvery revolution begins with someone unwilling to accept the current model.\n\nWhen Copernicus moved the Earth from the center of the universe, he did not discover a new star. He refused to accept where everyone had placed the center of gravity. The Renaissance was not an accident of timing. It had a center, and someone had to move it.\n\nEurope is at that moment again. The tools, the talent, and the appetite to build are here. What is missing is the willingness to question where the center sits.\n\n**Someone will move the center of gravity. The mover could be you.**\n\nJunction 2026 is built around that single provocation. Across one weekend in Helsinki, builders form teams, pick a challenge, and ship something real. No permission required. No legacy to defend. Just 48 hours to question the model and replace it with a better one.\n\n---\n\n## What Junction Is\n\nJunction is a community before it is an event. Founded and grown in Finland, it has become the place where Europe's builders meet the people, problems, and partners that shape their careers. The hackathon is the spark. The network is what lasts.\n\nJunction 2026 brings together:\n\n- **Builders and hackers** from across Europe and around the world, competing on real challenges set by partner companies.\n- **International and Finnish partners** bringing live problems, emerging technology, and direct access to the people solving them.\n- **Mentors, judges, and speakers** who have built the products and companies that define the current model, and who are here to help break it.\n- **A volunteer crew** that runs the event and grows as builders, organizers, and leaders in the process.\n\n---\n\n## The Experience\n\n**Build something real.** Teams have 48 hours to take an idea from nothing to a working prototype. Challenges span AI, hardware, sustainability, fintech, health, defence, quantum. Tracks are not locked yet. More about them closer to the event. \n \n**Join the community.** The teams you build with and the people you meet at Junction become collaborators, cofounders, and friends. Many of Europe's most interesting projects started across a table at a hackathon.\n\n**Accelerate your career.** Junction is where talent gets seen. Partners recruit here. Investors watch here. The work you ship over one weekend can open the door to the next chapter.\n\n---\n\nNeed an invitation letter?\n\nInvitation letters are sent in three batches:\n\n11 October 2026\n\n25 October 2026\n\n1 November 2026\n\nHere’s how it works:\n\nGet accepted to Junction 2026. After acceptance, we’ll send you instructions for submitting the information needed for your invitation letter.\n\nSubmit your details. Follow those instructions and check that your information is accurate. Please wait for the instructions before sending your details.\n\nWait for a scheduled batch. Letters are sent on the dates above, so yours will not arrive immediately after you submit your information.\n\nAlready submitted your details? Keep the batch dates in mind while waiting for your letter.\n---\n## The Details\n\n- **Event:** Junction 2026: The European Tech Renaissance\n- **Format:** 48 hour hackathon\n- **Dates:** November 13th to 15th, 2026\n- **Location:** Hype Arena, Espoo, Helsinki region, Finland\n- **Address:** Vanha Jorvaksentie, 02320, Espoo\n- **Access:** Direct metro connection from central Helsinki\n- **Who:** International and Finnish builders, hackers, designers, and engineers, problem solvers\n- **Team size:** 1-4\n\n---\n\n**Junction 2026. Someone will move the center of gravity. The mover could be you.**\n",
+          "eventType": "physical",
+          "allowMultipleSubmissions": true,
+          "isFeatured": true,
+          "hasGavelVoting": false,
+          "hasFinalistVoting": false,
+          "galleryOpen": false,
+          "maxTeamSize": 4,
+          "displayPriority": 0,
+          "eventStatus": "published",
+          "approved": true,
+          "meetingsEnabled": false,
+          "showScore": true,
+          "showFeedback": true,
+          "reviewAnyChallenge": false,
+          "physicalPeerReview": true,
+          "currentPeerReviewRound": null,
+          "displayTimezone": "Europe/Helsinki",
+          "coverImage": "https://res.cloudinary.com/hackjunction/image/upload/v1792919991/Admin/Images/iqrwc1jncahawzx3pcbe.jpg",
+          "featureBannerImage": "https://res.cloudinary.com/hackjunction/image/upload/v1783441709/Junction-2026-main-event-banner_xvxx3o.jpg",
+          "logo": null,
+          "registrationStartTime": "2026-07-01T11:00:00.000Z",
+          "registrationEndTime": "2026-10-25T21:59:00.000Z",
+          "startTime": "2026-11-13T17:30:00.000Z",
+          "submissionsStartTime": "2026-11-14T10:00:00.000Z",
+          "submissionsEndTime": "2026-11-15T08:15:00.000Z",
+          "reviewingStartTime": "2026-11-15T00:00:00.000Z",
+          "reviewingEndTime": "2026-11-15T12:00:00.000Z",
+          "endTime": "2026-11-15T16:00:00.000Z",
+          "newsletterLink": null,
+          "privacyLink": null,
+          "termsLink": null,
+          "faqLink": "https://2026.hackjunction.com/#faq",
+          "gavelBaseUrl": null,
+          "gavelAdminToken": null,
+          "createdAt": "2026-06-29 14:59:24.898247",
+          "updatedAt": "2026-11-22 13:48:14.078",
+          "contactPersonName": "Sophia Vilponen, Head of Communications",
+          "contactEmail": "hello@hackjunction.com",
+          "discordLink": "https://discord.gg/Rv4DyHpwkJ"
+        },
+        {
+          "id": 14,
+          "name": "Junction 2026 Pre-registration",
+          "slug": "junction-2026-pre-registration",
+          "description": "Junction 2026 main event November 13th-15th held in the Helsinki Metropolitan Area.\n\n**Stay tuned!**",
+          "eventType": "physical",
+          "allowMultipleSubmissions": false,
+          "isFeatured": false,
+          "hasGavelVoting": false,
+          "hasFinalistVoting": false,
+          "galleryOpen": false,
+          "maxTeamSize": 5,
+          "displayPriority": 0,
+          "eventStatus": "published",
+          "approved": true,
+          "meetingsEnabled": false,
+          "showScore": false,
+          "showFeedback": false,
+          "reviewAnyChallenge": false,
+          "physicalPeerReview": false,
+          "currentPeerReviewRound": null,
+          "displayTimezone": "Europe/Helsinki",
+          "coverImage": null,
+          "featureBannerImage": null,
+          "logo": null,
+          "registrationStartTime": "2026-03-13T10:00:00.000Z",
+          "registrationEndTime": "2026-06-29T21:55:00.000Z",
+          "startTime": "2026-11-13T14:00:00.000Z",
+          "submissionsStartTime": "2026-11-13T18:00:00.000Z",
+          "submissionsEndTime": "2026-11-15T08:00:00.000Z",
+          "reviewingStartTime": null,
+          "reviewingEndTime": null,
+          "endTime": "2026-11-15T00:00:00.000Z",
+          "newsletterLink": null,
+          "privacyLink": null,
+          "termsLink": null,
+          "faqLink": null,
+          "gavelBaseUrl": null,
+          "gavelAdminToken": null,
+          "createdAt": "2026-03-11 12:48:31.54172",
+          "updatedAt": "2026-11-15 17:01:32.414",
+          "contactPersonName": null,
+          "contactEmail": null,
+          "discordLink": null
+        },
+        {
+          "id": 20,
+          "name": "Hackathon for Good #8",
+          "slug": "hackathon-for-good-8",
+          "description": "# Hackathon for Good #8 | @ The Hague Tech 🚀\n\n## 48 hours. Real challenges. Real impact.\n\nThe Hague's most purpose-driven hackathon is back for its **8th edition**. From **Friday 6 to Sunday 8 November 2026**, innovators, developers, designers, and changemakers gather at The Hague Tech for 48 hours of hacking, mentoring, pitching, and building solutions that actually matter.\n\nThis is not your average hackathon. The challenges are real. The mentors are experts. The energy is electric.\n\n---\n\n## 💡 Who can join?\n\nWhether you're a developer, data scientist, designer, product thinker, or a domain expert with a passion for impact — **you belong here.**\n\n- Teams of **2 to 6 people**\n- **No team yet?** No problem, after registering you can find teammates or create your own team directly on the platform\n- All skill levels welcome, from seasoned hackers to first-timers\n- Challenges come from governments, NGOs, and purpose-driven organisations\n\nThe only requirement: a hacker mindset and the drive to build something meaningful.\n\n---\n\n## 🔥 What can you expect?\n\nOver 48 hours, you'll move through a full innovation sprint, from challenge briefing to working prototype to live pitch.\n\n- 🧠 **Real challenges** from organisations working on societal impact\n- 👥 **Expert mentors** available throughout the weekend to guide your team\n- 🛠️ **Access to data, tools, and resources** to build your solution\n- 🎤 **Pitch to a jury** of professionals on Sunday afternoon\n- 🏆 **Prizes** for the best solutions, including an overall winner\n\n---\n\n## ℹ️ Practical Info\n\n- 📅 Date: 6–8 November 2026\n- 📍 Location: The Hague Tech, Waldorpstraat 5, 2521 CA Den Haag\n- ⏱️ Duration: 48 hours\n- 👥 Team size: 2–6 people\n- 🌙 Overnight: You get a discount code for The Social Hub\n- 🍽️ Catering: Meals and snacks provided throughout the weekend\n- 💰 Cost: Free to participate\n- ✉️ Questions: info@hackathonforgood.org\n\n---\n\n## 👉 Ready to hack for good?\n\nRegister now, then find or create your team on the platform. Spots are limited, don't wait!\n\n*Have a question? Reach out at info@hackathonforgood.org, we'd love to hear from you.*\n\nWant to stay updated about this and future events? Subscribe to our newsletter: https://thehaguetech.us15.list-manage.com/subscribe/post?u=71abf934b5c149fb7bdff87fb&amp;id=cc498d545b&amp;v_id=2874&amp;f_id=007a6fe0f0\n\n\\#hackathonforgood #hackthehague #wehackforgood #thehague",
+          "eventType": "physical",
+          "allowMultipleSubmissions": true,
+          "isFeatured": false,
+          "hasGavelVoting": false,
+          "hasFinalistVoting": true,
+          "galleryOpen": true,
+          "maxTeamSize": 5,
+          "displayPriority": 0,
+          "eventStatus": "published",
+          "approved": true,
+          "meetingsEnabled": true,
+          "showScore": true,
+          "showFeedback": true,
+          "reviewAnyChallenge": true,
+          "physicalPeerReview": true,
+          "currentPeerReviewRound": null,
+          "displayTimezone": "Europe/Amsterdam",
+          "coverImage": "https://res.cloudinary.com/hackjunction/image/upload/v1776277989/Admin/Images/wh3oxelsczddspl104tw.png",
+          "featureBannerImage": null,
+          "logo": "https://res.cloudinary.com/hackjunction/image/upload/v1776277887/Admin/Images/fyedc8zjb97t2tuoei4p.png",
+          "registrationStartTime": "2026-04-13T00:00:00.000Z",
+          "registrationEndTime": "2026-11-04T22:00:00.000Z",
+          "startTime": "2026-11-06T09:00:00.000Z",
+          "submissionsStartTime": "2026-11-07T10:00:00.000Z",
+          "submissionsEndTime": "2026-11-08T11:00:00.000Z",
+          "reviewingStartTime": "2026-11-08T00:00:00.000Z",
+          "reviewingEndTime": "2026-11-08T12:00:00.000Z",
+          "endTime": "2026-11-08T16:00:00.000Z",
+          "newsletterLink": "https://thehaguetech.us15.list-manage.com/subscribe/post?u=71abf934b5c149fb7bdff87fb&amp;id=cc498d545b&amp;v_id=2874&amp;f_id=007a6fe0f0",
+          "privacyLink": null,
+          "termsLink": null,
+          "faqLink": "https://www.thehaguetech.com/hackathon-for-good",
+          "gavelBaseUrl": null,
+          "gavelAdminToken": null,
+          "createdAt": "2026-04-07 08:42:33.899964",
+          "updatedAt": "2026-11-11 18:47:42.361",
+          "contactPersonName": null,
+          "contactEmail": null,
+          "discordLink": null
+        },
+        {
+          "id": 52,
+          "name": "Climate Hack-tion",
+          "slug": "climate-hack-tion",
+          "description": "## A hackathon for students in Australia, New Zealand and the Pacific Islands to reimagine climate solutions.\n\n**AUD$10,000 prize pool up for grabs!**\n\nClimate Hack-tion is a hackathon for university students across Australia, New Zealand, the Pacific Islands and the EU, run ahead of COP31 - the UN's annual climate summit.\n\nOver one intense weekend, teams build a realistic working solution that helps advance one of COP31's priority areas: electrification, waste and methane reduction, resilient cities and buildings, green industrialisation, and broader climate awareness and education.\n\nCompete for cash prizes and standout opportunities, build real skills and connections, and do something that actually matters for the planet.\n\nFunded by the European Union.\n\n### Eligibility Criteria\n\nEach team member must be 18 or older, and:\n- Be currently enrolled a uni or TAFE student in Australia, the Pacific Islands, New Zealand, or an EU member state.\n- EU students can join national teams lead by students from Australia, New Zealand and the Pacific. No EU-only teams.\n- Already finished your degree but haven't had your graduation ceremony? Still eligible.\n\n_Pacific Islands are to be read as including Fiji, Cook Islands, the Federated States of Micronesia, Kiribati, Nauru, Niue, Palau, the Republic of the Marshall Islands, Samoa, Tonga, Tuvalu, Solomon Islands, Vanuatu, and Papua New Guinea._\n\nIf you are an citizen of Australia, New Zealand or one of the Pacific Islands listed above AND are studying outside the region, you may still be eligible. Contact us to check.\n\n**You must be in teams of between 3-5 people.** If you're looking for a team, make sure you visit our [DIscord server](https://discord.gg/gasmaDwDXY). \n\nWe recommend a cross-disciplinary team, including people with expertise or interest in environmental issues. Don't limit yourself with just the minimum - the more people in your team, the more things you and your team can achieve!\n\nIf you have any questions about the event, we have an #event-questions channel where you can reach out to the team before the event.",
+          "eventType": "online",
+          "allowMultipleSubmissions": false,
+          "isFeatured": false,
+          "hasGavelVoting": true,
+          "hasFinalistVoting": false,
+          "galleryOpen": false,
+          "maxTeamSize": 5,
+          "displayPriority": 0,
+          "eventStatus": "published",
+          "approved": true,
+          "meetingsEnabled": false,
+          "showScore": false,
+          "showFeedback": false,
+          "reviewAnyChallenge": false,
+          "physicalPeerReview": null,
+          "currentPeerReviewRound": null,
+          "displayTimezone": "Australia/Sydney",
+          "coverImage": "https://res.cloudinary.com/hackjunction/image/upload/v1787649721/Admin/Images/rawyfveua65hwxjdppal.png",
+          "featureBannerImage": null,
+          "logo": "https://res.cloudinary.com/hackjunction/image/upload/v1787651288/Admin/Images/wp636bksfwoe27ppuide.png",
+          "registrationStartTime": "2026-08-27T00:00:00.000Z",
+          "registrationEndTime": "2026-10-03T11:00:00.000Z",
+          "startTime": "2026-10-01T23:00:00.000Z",
+          "submissionsStartTime": "2026-10-03T05:00:00.000Z",
+          "submissionsEndTime": "2026-10-04T10:00:00.000Z",
+          "reviewingStartTime": "2026-10-04T22:00:00.000Z",
+          "reviewingEndTime": "2026-10-08T10:00:00.000Z",
+          "endTime": "2026-10-12T06:00:00.000Z",
+          "newsletterLink": null,
+          "privacyLink": null,
+          "termsLink": null,
+          "faqLink": null,
+          "gavelBaseUrl": "https://climate-hack-tion-gavel-56ef231b1d62.herokuapp.com/",
+          "gavelAdminToken": "climate-hacktion-gavel",
+          "createdAt": "2026-08-24 01:42:23.77811",
+          "updatedAt": "2026-10-05 14:23:35.014",
+          "contactPersonName": "Shelly Amir",
+          "contactEmail": "shelly.amir@gdsi.ie",
+          "discordLink": "https://discord.gg/gasmaDwDXY"
+        }
+      ],
+      "meta": {
+        "values": {
+          "0.registrationStartTime": [
+            "Date"
+          ],
+          "0.registrationEndTime": [
+            "Date"
+          ],
+          "0.startTime": [
+            "Date"
+          ],
+          "0.submissionsStartTime": [
+            "Date"
+          ],
+          "0.submissionsEndTime": [
+            "Date"
+          ],
+          "0.endTime": [
+            "Date"
+          ],
+          "1.registrationStartTime": [
+            "Date"
+          ],
+          "1.registrationEndTime": [
+            "Date"
+          ],
+          "1.startTime": [
+            "Date"
+          ],
+          "1.submissionsStartTime": [
+            "Date"
+          ],
+          "1.submissionsEndTime": [
+            "Date"
+          ],
+          "1.reviewingStartTime": [
+            "Date"
+          ],
+          "1.reviewingEndTime": [
+            "Date"
+          ],
+          "1.endTime": [
+            "Date"
+          ],
+          "2.registrationStartTime": [
+            "Date"
+          ],
+          "2.registrationEndTime": [
+            "Date"
+          ],
+          "2.startTime": [
+            "Date"
+          ],
+          "2.submissionsStartTime": [
+            "Date"
+          ],
+          "2.submissionsEndTime": [
+            "Date"
+          ],
+          "2.endTime": [
+            "Date"
+          ],
+          "3.registrationStartTime": [
+            "Date"
+          ],
+          "3.registrationEndTime": [
+            "Date"
+          ],
+          "3.startTime": [
+            "Date"
+          ],
+          "3.submissionsStartTime": [
+            "Date"
+          ],
+          "3.submissionsEndTime": [
+            "Date"
+          ],
+          "3.reviewingStartTime": [
+            "Date"
+          ],
+          "3.reviewingEndTime": [
+            "Date"
+          ],
+          "3.endTime": [
+            "Date"
+          ],
+          "4.registrationStartTime": [
+            "Date"
+          ],
+          "4.registrationEndTime": [
+            "Date"
+          ],
+          "4.startTime": [
+            "Date"
+          ],
+          "4.submissionsStartTime": [
+            "Date"
+          ],
+          "4.submissionsEndTime": [
+            "Date"
+          ],
+          "4.reviewingStartTime": [
+            "Date"
+          ],
+          "4.reviewingEndTime": [
+            "Date"
+          ],
+          "4.endTime": [
+            "Date"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -23,6 +23,9 @@ defmodule HackScraper.Worker.Common do
     "Euro Defense Tech" =>
       {HackScraper.Worker.EuroDefenseTech, "https://events.eurodefense.tech/api/homepage"},
     "Get Links" => {HackScraper.Worker.GetLinks, ""},
+    "Hack Junction" =>
+      {HackScraper.Worker.HackJunction,
+       "https://hackjunction.app/api/trpc/event.getAllFutureEvents"},
     "Huawei" => {HackScraper.Worker.Huawei, "https://huawei.agorize.com/api/v2/challenges"},
     "LabLab" => {HackScraper.Worker.LabLab, "https://lablab.ai/ai-hackathons"},
     "Luma" =>
