@@ -24,6 +24,7 @@ defmodule HackScraper.Worker.Scheduler do
     end
 
     Logger.info("Scheduling scrapers completed")
+    :ok
   end
 
   def schedule_job(%Scheduled{} = scraper) do

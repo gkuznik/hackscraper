@@ -23,12 +23,14 @@ defmodule HackScraper.Worker.Direct do
     @date_pattern
     |> Enum.flat_map(fn pattern -> Regex.scan(pattern, text) end)
     |> List.flatten()
+    |> Enum.uniq()
     |> Enum.join(" | ")
+    |> String.slice(0, 255)
   end
 
   def scrape(%{"url" => url}) do
     Logger.info("Running direct scraper: #{url}...")
-    html = get!(url).body
+    html = get_public!(url).body
 
     {_result, globals} =
       Pythonx.eval(

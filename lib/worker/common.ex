@@ -65,9 +65,92 @@ defmodule HackScraper.Worker.Common do
     Req.get!(api_url, http_errors: :raise, user_agent: user_agent())
   end
 
+  @max_redirects 5
+
+  @doc """
+  Like `get!/1`, but for user supplied URLs: only `http(s)` URLs that resolve to
+  public IP addresses are fetched, and every redirect hop is checked as well
+  (protection against SSRF to internal services).
+  """
+  def get_public!(url, redirects_left \\ @max_redirects) do
+    ensure_public_url!(url)
+
+    resp =
+      Req.get!(url,
+        http_errors: :raise,
+        user_agent: user_agent(),
+        redirect: false,
+        receive_timeout: 15_000
+      )
+
+    location = Req.Response.get_header(resp, "location") |> List.first()
+
+    cond do
+      resp.status not in 300..399 or is_nil(location) ->
+        resp
+
+      redirects_left > 0 ->
+        url |> URI.merge(location) |> URI.to_string() |> get_public!(redirects_left - 1)
+
+      true ->
+        raise "too many redirects for #{url}"
+    end
+  end
+
+  defp ensure_public_url!(url) do
+    with %URI{scheme: scheme, host: host}
+         when scheme in ["http", "https"] and host not in [nil, ""] <-
+           URI.parse(url),
+         :ok <- check_public_host(host) do
+      :ok
+    else
+      _ -> raise ArgumentError, "refusing to fetch non-public URL #{inspect(url)}"
+    end
+  end
+
+  defp check_public_host(host) do
+    if Application.get_env(:hackscraper, :ssrf_protection, true) do
+      host = host |> String.trim_leading("[") |> String.trim_trailing("]") |> to_charlist()
+
+      addrs =
+        for family <- [:inet, :inet6],
+            {:ok, addrs} <- [:inet.getaddrs(host, family)],
+            addr <- addrs,
+            do: addr
+
+      if addrs != [] and Enum.all?(addrs, &public_ip?/1), do: :ok, else: :error
+    else
+      :ok
+    end
+  end
+
+  defp public_ip?({a, b, _, _}) do
+    not (a in [0, 10, 127] or a >= 224 or
+           (a == 100 and b in 64..127) or
+           (a == 169 and b == 254) or
+           (a == 172 and b in 16..31) or
+           (a == 192 and b == 168) or
+           (a == 198 and b in 18..19))
+  end
+
+  # IPv4-mapped IPv6 address
+  defp public_ip?({0, 0, 0, 0, 0, 0xFFFF, hi, lo}) do
+    public_ip?({div(hi, 256), rem(hi, 256), div(lo, 256), rem(lo, 256)})
+  end
+
+  defp public_ip?({a, _, _, _, _, _, _, _} = addr) do
+    # ::, ::1, unique local fc00::/7, link local fe80::/10, multicast ff00::/8
+    addr not in [{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 1}] and
+      Bitwise.band(a, 0xFE00) != 0xFC00 and
+      Bitwise.band(a, 0xFFC0) != 0xFE80 and
+      Bitwise.band(a, 0xFF00) != 0xFF00
+  end
+
   def post_json!(api_url, json) do
     Req.post!(api_url, json: json, http_errors: :raise, user_agent: user_agent())
   end
+
+  def split_title(nil), do: {nil, nil}
 
   def split_title(title) do
     parts =
@@ -101,10 +184,17 @@ defmodule HackScraper.Worker.Common do
   def upsert_suggestions(suggestions) do
     import Ecto.Query
 
+    urls = Enum.map(suggestions, & &1.url)
+
+    known_urls =
+      HackScraper.Repo.all(from h in Hackathon, where: h.url in ^urls, select: h.url)
+      |> MapSet.new()
+
+    # also dedupe within the batch, Postgres refuses to upsert the same row twice
     new_suggestions =
-      Enum.reject(suggestions, fn %{url: url} ->
-        HackScraper.Repo.exists?(from h in Hackathon, where: h.url == ^url)
-      end)
+      suggestions
+      |> Enum.reject(&MapSet.member?(known_urls, &1.url))
+      |> Enum.uniq_by(&{&1.url, Map.get(&1, :start_date)})
 
     timestamp = DateTime.utc_now(:second)
     placeholders = %{timestamp: timestamp}
@@ -124,7 +214,7 @@ defmodule HackScraper.Worker.Common do
         Suggestion,
         with_placeholder,
         placeholders: placeholders,
-        on_conflict: {:replace_all_except, [:id, :creator_id, :url, :start_date]},
+        on_conflict: {:replace_all_except, [:id, :creator_id, :url, :start_date, :inserted_at]},
         conflict_target: [:creator_id, :url, :start_date]
       )
 
@@ -143,13 +233,12 @@ defmodule HackScraper.Worker.Common do
     placeholders = %{timestamp: timestamp}
 
     with_placeholder =
-      Enum.map(
-        hackathons,
-        fn h ->
-          Map.put(h, :inserted_at, {:placeholder, :timestamp})
-          |> Map.put(:updated_at, {:placeholder, :timestamp})
-        end
-      )
+      hackathons
+      |> Enum.uniq_by(&{&1.url, Map.get(&1, :start_date)})
+      |> Enum.map(fn h ->
+        Map.put(h, :inserted_at, {:placeholder, :timestamp})
+        |> Map.put(:updated_at, {:placeholder, :timestamp})
+      end)
 
     {num, _} =
       HackScraper.Repo.insert_all(
