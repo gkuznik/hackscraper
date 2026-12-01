@@ -15,7 +15,11 @@ defmodule HackScraperWeb.SuggestionLiveTest do
       user = user_fixture()
 
       my_suggestion =
-        suggestion_fixture(%{creator_id: user.id, name: "my suggestion", url: "my url"})
+        suggestion_fixture(%{
+          creator_id: user.id,
+          name: "my suggestion",
+          url: "https://example.com/my-url"
+        })
 
       other_suggestion = suggestion_fixture()
 
@@ -35,7 +39,7 @@ defmodule HackScraperWeb.SuggestionLiveTest do
         suggestion_fixture(%{
           creator_id: user.id,
           name: "Original Name",
-          url: "original.com",
+          url: "https://original.com",
           start_date: ~U[2025-01-01 10:00:00Z]
         })
 
@@ -143,7 +147,7 @@ defmodule HackScraperWeb.SuggestionLiveTest do
         suggestion_fixture(%{
           creator_id: user.id,
           name: "Original Name",
-          url: "original.com",
+          url: "https://original.com",
           start_date: ~U[2025-01-01 10:00:00Z]
         })
 

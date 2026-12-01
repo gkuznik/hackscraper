@@ -2,6 +2,7 @@ defmodule HackScraper.Events.Suggestion do
   use Ecto.Schema
   use Flop.Schema
   import Ecto.Changeset
+  import HackScraper.Validations
 
   @flop_options [
     filterable: [:text, :image],
@@ -47,6 +48,10 @@ defmodule HackScraper.Events.Suggestion do
       :hackathon_id
     ])
     |> validate_required([:name, :url])
+    |> validate_length(:name, max: 255)
+    |> validate_length(:location, max: 255)
+    |> validate_url(:url)
+    |> validate_url(:image, allow_relative: true)
     |> unsafe_validate_unique([:creator_id, :hackathon_id], HackScraper.Repo)
     |> unique_constraint([:creator_id, :hackathon_id])
     |> unsafe_validate_unique([:creator_id, :url, :start_date], HackScraper.Repo)

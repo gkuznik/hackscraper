@@ -10,7 +10,7 @@ defmodule HackScraperWeb.HackathonLiveTest do
     description: "some description",
     location: "some location",
     image: "some image",
-    url: "some url",
+    url: "https://example.com/some-url",
     start_date: "2025-11-11T23:07:00Z",
     end_date: "2025-11-11T23:07:00Z"
   }
@@ -19,7 +19,7 @@ defmodule HackScraperWeb.HackathonLiveTest do
     description: "some updated description",
     location: "some updated location",
     image: "some updated image",
-    url: "some updated url",
+    url: "https://example.com/some-updated-url",
     start_date: "2025-11-12T23:07:00Z",
     end_date: "2025-11-12T23:07:00Z"
   }
@@ -109,7 +109,8 @@ defmodule HackScraperWeb.HackathonLiveTest do
     end
 
     test "creating hackathon with duplicate url and date shows error", %{conn: conn} do
-      existing = hackathon_fixture(%{url: "duplicate.com", start_date: ~U[2025-01-01 10:00:00Z]})
+      existing =
+        hackathon_fixture(%{url: "https://duplicate.com", start_date: ~U[2025-01-01 10:00:00Z]})
 
       {:ok, index_live, _html} =
         log_in_user(conn, user_fixture(%{role: :editor})) |> live(~p"/hackathons")

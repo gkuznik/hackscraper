@@ -207,13 +207,13 @@ defmodule HackScraper.Accounts.User do
   @doc """
   Admin only UI, also sets the password
   """
-  def admin_changeset_with_passsword(user, attrs) do
+  def admin_changeset_with_passsword(user, attrs, opts \\ []) do
     user
     |> cast(attrs, [:name, :email, :role, :password])
     |> validate_name()
     |> validate_email([])
     |> validate_role()
-    |> validate_password([])
+    |> validate_password(opts)
   end
 
   @doc """

@@ -59,14 +59,24 @@ defmodule HackScraper.Accounts do
 
   def update_user(%User{} = user, attrs, role) do
     user
-    |> admin_change_user(attrs, role)
+    |> admin_user_changeset(attrs, role, hash_password: true)
     |> Repo.update()
   end
 
+  @doc """
+  Returns a changeset for the admin user form (passwords are validated but not hashed).
+  """
   def admin_change_user(%User{} = user, attrs \\ %{}, role \\ :admin) do
+    admin_user_changeset(user, attrs, role, hash_password: false)
+  end
+
+  defp admin_user_changeset(user, attrs, role, opts) do
+    # form params have string keys; an empty password field means "keep the current one"
+    password = attrs["password"] || attrs[:password]
+
     changeset =
-      if Map.has_key?(attrs, :password) do
-        User.admin_changeset_with_passsword(user, attrs)
+      if is_binary(password) and password != "" do
+        User.admin_changeset_with_passsword(user, attrs, opts)
       else
         User.admin_changeset(user, attrs)
       end

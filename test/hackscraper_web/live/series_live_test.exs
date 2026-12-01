@@ -9,13 +9,13 @@ defmodule HackScraperWeb.SeriesLiveTest do
     name: "some name",
     description: "some description",
     image: "some image",
-    url: "some url"
+    url: "https://example.com/some-url"
   }
   @update_attrs %{
     name: "some updated name",
     description: "some updated description",
     image: "some updated image",
-    url: "some updated url"
+    url: "https://example.com/some-updated-url"
   }
   @invalid_attrs %{name: nil, description: nil, image: nil, url: nil}
 

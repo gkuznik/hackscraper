@@ -6,7 +6,7 @@ defmodule HackScraper.Events do
   import Ecto.Query, warn: false
   alias HackScraper.Repo
 
-  alias HackScraper.Events.Series
+  alias HackScraper.Events.{Hackathon, Series, Suggestion}
 
   @doc """
   Returns the list of series.
@@ -36,6 +36,14 @@ defmodule HackScraper.Events do
 
   """
   def get_series!(id), do: Repo.get!(Series, id)
+
+  @doc """
+  Gets a single series with its hackathons preloaded, newest first.
+  """
+  def get_series_with_hackathons!(id) do
+    hackathons = from h in Hackathon, order_by: [desc: h.start_date]
+    Series |> Repo.get!(id) |> Repo.preload(hackathons: hackathons)
+  end
 
   @doc """
   Creates a series.
@@ -101,8 +109,6 @@ defmodule HackScraper.Events do
   def change_series(%Series{} = series, attrs \\ %{}) do
     Series.changeset(series, attrs)
   end
-
-  alias HackScraper.Events.Hackathon
 
   @doc """
   Returns the list of hackathons.
@@ -220,8 +226,6 @@ defmodule HackScraper.Events do
   def change_hackathon(%Hackathon{} = hackathon, attrs \\ %{}) do
     Hackathon.changeset(hackathon, attrs)
   end
-
-  alias HackScraper.Events.Suggestion
 
   @doc """
   Returns the list of suggestions.

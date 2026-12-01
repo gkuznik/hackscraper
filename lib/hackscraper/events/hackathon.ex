@@ -2,6 +2,7 @@ defmodule HackScraper.Events.Hackathon do
   use Ecto.Schema
   use Flop.Schema
   import Ecto.Changeset
+  import HackScraper.Validations
 
   @flop_options [
     filterable: [:text, :image],
@@ -32,20 +33,29 @@ defmodule HackScraper.Events.Hackathon do
     timestamps(type: :utc_datetime)
   end
 
+  @editable_fields [
+    :name,
+    :url,
+    :image,
+    :description,
+    :location,
+    :start_date,
+    :end_date,
+    :series_id
+  ]
+
+  @doc "Fields that can be set by users (via forms or suggestions)."
+  def editable_fields, do: @editable_fields
+
   @doc false
   def changeset(hackathon, attrs) do
     hackathon
-    |> cast(attrs, [
-      :name,
-      :url,
-      :image,
-      :description,
-      :location,
-      :start_date,
-      :end_date,
-      :series_id
-    ])
+    |> cast(attrs, @editable_fields)
     |> validate_required([:name, :url, :start_date, :end_date])
+    |> validate_length(:name, max: 255)
+    |> validate_length(:location, max: 255)
+    |> validate_url(:url)
+    |> validate_url(:image, allow_relative: true)
     |> unsafe_validate_unique([:url, :start_date], HackScraper.Repo)
     |> unique_constraint([:url, :start_date])
   end

@@ -514,6 +514,30 @@ defmodule HackScraper.AccountsTest do
     end
   end
 
+  describe "update_user/3" do
+    setup do
+      %{user: user_fixture()}
+    end
+
+    test "keeps the password when the password param is empty", %{user: user} do
+      {:ok, updated} = Accounts.update_user(user, %{"name" => "renamed", "password" => ""}, :mod)
+      assert updated.name == "renamed"
+      assert updated.hashed_password == user.hashed_password
+    end
+
+    test "updates the password from string keyed form params", %{user: user} do
+      {:ok, _} =
+        Accounts.update_user(user, %{"password" => new_valid_user_password()}, :mod)
+
+      assert Accounts.get_user_by_email_and_password(user.email, new_valid_user_password())
+    end
+
+    test "cannot assign a role higher than the acting role", %{user: user} do
+      assert {:error, changeset} = Accounts.update_user(user, %{"role" => "admin"}, :mod)
+      assert "Can't assign a role higher than your own" in errors_on(changeset).role
+    end
+  end
+
   describe "inspect/2 for the User module" do
     test "does not include password" do
       refute inspect(%User{password: "123456"}) =~ "password: \"123456\""

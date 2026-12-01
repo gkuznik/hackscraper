@@ -16,7 +16,7 @@ defmodule HackScraper.EventsFixtures do
         description: "some description",
         image: "some image",
         name: unique_series_name(),
-        url: "some url"
+        url: "https://example.com/some-url"
       })
       |> HackScraper.Events.create_series()
 
@@ -34,7 +34,7 @@ defmodule HackScraper.EventsFixtures do
         description: "some description",
         location: "some location",
         image: "some image",
-        url: "some url",
+        url: "https://example.com/some-url",
         start_date: ~U[2025-11-11 22:55:00Z],
         end_date: ~U[2025-11-13 22:55:00Z]
       })
@@ -55,7 +55,7 @@ defmodule HackScraper.EventsFixtures do
       |> Enum.into(%{
         creator_id: user_fixture().id,
         name: "some name",
-        url: "some url",
+        url: "https://example.com/some-url",
         description: "some description",
         image: "some image",
         location: "some location",

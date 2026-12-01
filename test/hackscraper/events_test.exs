@@ -25,14 +25,14 @@ defmodule HackScraper.EventsTest do
         name: "some name",
         description: "some description",
         image: "some image",
-        url: "some url"
+        url: "https://example.com/some-url"
       }
 
       assert {:ok, %Series{} = series} = Events.create_series(valid_attrs)
       assert series.name == "some name"
       assert series.description == "some description"
       assert series.image == "some image"
-      assert series.url == "some url"
+      assert series.url == "https://example.com/some-url"
     end
 
     test "create_series/1 with invalid data returns error changeset" do
@@ -46,14 +46,14 @@ defmodule HackScraper.EventsTest do
         name: "some updated name",
         description: "some updated description",
         image: "some updated image",
-        url: "some updated url"
+        url: "https://example.com/some-updated-url"
       }
 
       assert {:ok, %Series{} = series} = Events.update_series(series, update_attrs)
       assert series.name == "some updated name"
       assert series.description == "some updated description"
       assert series.image == "some updated image"
-      assert series.url == "some updated url"
+      assert series.url == "https://example.com/some-updated-url"
     end
 
     test "update_series/2 with invalid data returns error changeset" do
@@ -105,7 +105,7 @@ defmodule HackScraper.EventsTest do
         description: "some description",
         location: "some location",
         image: "some image",
-        url: "some url",
+        url: "https://example.com/some-url",
         start_date: ~U[2025-11-11 22:55:00Z],
         end_date: ~U[2025-11-11 22:55:00Z]
       }
@@ -115,7 +115,7 @@ defmodule HackScraper.EventsTest do
       assert hackathon.description == "some description"
       assert hackathon.location == "some location"
       assert hackathon.image == "some image"
-      assert hackathon.url == "some url"
+      assert hackathon.url == "https://example.com/some-url"
       assert hackathon.start_date == ~U[2025-11-11 22:55:00Z]
       assert hackathon.end_date == ~U[2025-11-11 22:55:00Z]
     end
@@ -132,7 +132,7 @@ defmodule HackScraper.EventsTest do
         description: "some updated description",
         location: "some updated location",
         image: "some updated image",
-        url: "some updated url",
+        url: "https://example.com/some-updated-url",
         start_date: ~U[2025-11-12 22:55:00Z],
         end_date: ~U[2025-11-12 22:55:00Z]
       }
@@ -142,7 +142,7 @@ defmodule HackScraper.EventsTest do
       assert hackathon.description == "some updated description"
       assert hackathon.location == "some updated location"
       assert hackathon.image == "some updated image"
-      assert hackathon.url == "some updated url"
+      assert hackathon.url == "https://example.com/some-updated-url"
       assert hackathon.start_date == ~U[2025-11-12 22:55:00Z]
       assert hackathon.end_date == ~U[2025-11-12 22:55:00Z]
     end
@@ -201,7 +201,7 @@ defmodule HackScraper.EventsTest do
         description: "some description",
         location: "some location",
         image: "some image",
-        url: "some url",
+        url: "https://example.com/some-url",
         start_date: ~U[2025-11-16 16:50:00Z],
         end_date: ~U[2025-11-16 16:50:00Z],
         creator_id: user.id
@@ -213,7 +213,7 @@ defmodule HackScraper.EventsTest do
       assert suggestion.description == "some description"
       assert suggestion.location == "some location"
       assert suggestion.image == "some image"
-      assert suggestion.url == "some url"
+      assert suggestion.url == "https://example.com/some-url"
       assert suggestion.start_date == ~U[2025-11-16 16:50:00Z]
       assert suggestion.end_date == ~U[2025-11-16 16:50:00Z]
     end
@@ -231,7 +231,7 @@ defmodule HackScraper.EventsTest do
         description: "some updated description",
         location: "some updated location",
         image: "some updated image",
-        url: "some updated url",
+        url: "https://example.com/some-updated-url",
         start_date: ~U[2025-11-17 16:50:00Z],
         end_date: ~U[2025-11-17 16:50:00Z]
       }
@@ -244,7 +244,7 @@ defmodule HackScraper.EventsTest do
       assert suggestion.description == "some updated description"
       assert suggestion.location == "some updated location"
       assert suggestion.image == "some updated image"
-      assert suggestion.url == "some updated url"
+      assert suggestion.url == "https://example.com/some-updated-url"
       assert suggestion.start_date == ~U[2025-11-17 16:50:00Z]
       assert suggestion.end_date == ~U[2025-11-17 16:50:00Z]
     end
