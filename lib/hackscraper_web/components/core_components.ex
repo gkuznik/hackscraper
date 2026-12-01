@@ -36,6 +36,25 @@ defmodule HackScraperWeb.CoreComponents do
     """
   end
 
+  @doc """
+  Renders secondary URLs less prominently than the primary one.
+  """
+  attr :urls, :list, default: []
+  attr :class, :string, default: nil
+  attr :rest, :global
+
+  def other_urls(assigns) do
+    assigns = assign(assigns, :urls, assigns.urls || [])
+
+    ~H"""
+    <ul :if={@urls != []} class={["mt-1 space-y-0.5 text-xs text-gray-500", @class]}>
+      <li :for={url <- @urls} class="truncate">
+        <.external url={url} class="!text-gray-500" {@rest} />
+      </li>
+    </ul>
+    """
+  end
+
   attr :date, DateTime
   attr :format, :string, values: ~w(long short), default: "long"
   attr :id, :string

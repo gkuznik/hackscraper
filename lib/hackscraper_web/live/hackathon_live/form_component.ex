@@ -113,6 +113,14 @@ defmodule HackScraperWeb.HackathonLive.FormComponent do
           </span>
         </div>
 
+        <.input
+          field={@form[:other_urls]}
+          type="textarea"
+          rows="2"
+          label="Other URLs (one per line, used to detect duplicates)"
+          value={other_urls_value(@form[:other_urls].value)}
+        />
+
         <.input field={@form[:name]} type="text" label="Name" required />
 
         <.image_upload_input field={@form[:image]} upload={@uploads.image} target={@myself} />
@@ -290,6 +298,9 @@ defmodule HackScraperWeb.HackathonLive.FormComponent do
        scrape_error: "Scraper crashed: #{inspect(reason)}"
      )}
   end
+
+  defp other_urls_value(urls) when is_list(urls), do: Enum.join(urls, "\n")
+  defp other_urls_value(urls), do: urls
 
   defp valid_url?(url) do
     case URI.parse(url) do

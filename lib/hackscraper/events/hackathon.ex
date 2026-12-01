@@ -24,6 +24,7 @@ defmodule HackScraper.Events.Hackathon do
     field :location, :string
     field :image, :string
     field :url, :string
+    field :other_urls, {:array, :string}, default: []
     field :start_date, :utc_datetime
     field :end_date, :utc_datetime
     belongs_to :series, HackScraper.Events.Series
@@ -36,6 +37,7 @@ defmodule HackScraper.Events.Hackathon do
   @editable_fields [
     :name,
     :url,
+    :other_urls,
     :image,
     :description,
     :location,
@@ -50,11 +52,12 @@ defmodule HackScraper.Events.Hackathon do
   @doc false
   def changeset(hackathon, attrs) do
     hackathon
-    |> cast(attrs, @editable_fields)
+    |> cast(split_other_urls(attrs), @editable_fields)
     |> validate_required([:name, :url, :start_date, :end_date])
     |> validate_length(:name, max: 255)
     |> validate_length(:location, max: 255)
     |> validate_url(:url)
+    |> validate_other_urls()
     |> validate_url(:image, allow_relative: true)
     |> unsafe_validate_unique([:url, :start_date], HackScraper.Repo)
     |> unique_constraint([:url, :start_date])

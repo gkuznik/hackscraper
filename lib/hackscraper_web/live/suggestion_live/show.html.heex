@@ -13,7 +13,10 @@
 
 <.list>
   <:item title="Name">{@suggestion.name}</:item>
-  <:item title="Url">{@suggestion.url}</:item>
+  <:item title="Url">
+    <.external url={@suggestion.url} />
+    <.other_urls urls={@suggestion.other_urls} />
+  </:item>
   <:item title="Image">{@suggestion.image}</:item>
   <:item title="Description">{@suggestion.description}</:item>
   <:item title="Location">{@suggestion.location}</:item>

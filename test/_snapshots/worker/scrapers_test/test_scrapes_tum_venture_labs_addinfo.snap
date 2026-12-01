@@ -17,6 +17,7 @@
       location: nil,
       image: "https://www.tum-venture-labs.de/transforms/images/_1450x1450_crop_center-center_90_none/138153/GSC-Instagram-Post-01-1200-x-1200-2.webp?v=1763990125",
       url: "https://www.globalsustainabilitychallenge.org/",
+      other_urls: ["https://www.tum-venture-labs.de/events/global-sustainability-challenge/"],
       date_hint: "Monday, November 3, 2025",
       series_id: nil
     }
@@ -28,6 +29,7 @@
       location: "Garching b.München",
       image: "https://www.tum-venture-labs.de/transforms/images/Events/_AUTOxAUTO_crop_center-center_90_none/114713/Munich-Defense-Systems.webp?v=1763990135",
       url: "https://lu.ma/munich-defense-hack",
+      other_urls: ["https://www.tum-venture-labs.de/events/munich-defense-systems-hack/"],
       date_hint: "Friday, May 30, 2025",
       series_id: nil
     }
@@ -39,6 +41,7 @@
       location: "42 Coding School, Weipertstraße 8-10, 74076 Heilbronn",
       image: "https://www.tum-venture-labs.de/transforms/images/Courses/_1450x1450_crop_center-center_90_none/109650/THE-POOL_HN.webp?v=1763990154",
       url: "https://www.notion.so/utum/Welcome-to-THE-POOL-410cd3c71393497da6b1ffce3b132173",
+      other_urls: ["https://www.tum-venture-labs.de/events/the-pool-co-founder-matching-hackathon/"],
       date_hint: "Monday, April 7, 2025",
       series_id: nil
     }
@@ -50,6 +53,7 @@
       location: "Munich Urban Colab",
       image: "https://www.tum-venture-labs.de/transforms/images/Labs/Robotics-AI/Robotics-AI-pictures/_1450x1450_crop_center-center_90_none/107634/VL-RAI-hackathon_2025_1080x1080.webp?v=1763990144",
       url: "https://roboinnovate.mirmi.tum.de/roboinnovate-hackathon-2025/",
+      other_urls: ["https://www.tum-venture-labs.de/events/robo-innovate-hackathon-2025/"],
       date_hint: "Monday, March 17, 2025",
       series_id: nil
     }
@@ -61,6 +65,7 @@
       location: "Garching bei München, Bayern",
       image: "https://www.tum-venture-labs.de/transforms/images/Events/_1450x1450_crop_center-center_90_none/108348/EDTH.webp?v=1763990116",
       url: "https://lu.ma/hlzlyfvd?_gl=1%2A1qsyqyi%2A_ga%2AMTE3MjY4ODE5OS4xNzM5Mjc5MjQy%2A_ga_XD6WWN3MD4%2AMTczOTQ1MDEwOS4zLjAuMTczOTQ1MDEwOS4wLjAuMA..",
+      other_urls: ["https://www.tum-venture-labs.de/events/european-defense-tech-hackathon/"],
       date_hint: "Thursday, February 13, 2025",
       series_id: nil
     }
@@ -72,6 +77,7 @@
       location: "Arcisstr, 21, Munich",
       image: "https://www.tum-venture-labs.de/transforms/images/Events/_1450x1450_crop_center-center_90_none/96900/241105_AEC-Hackathon-website.webp?v=1763990341",
       url: "https://www.eventbrite.de/e/aec-hackathon-munich-edition-tickets-953378860837",
+      other_urls: ["https://www.tum-venture-labs.de/events/aec-hackathon-munich-edition/"],
       date_hint: "Friday, November 22, 2024",
       series_id: nil
     }
@@ -83,6 +89,7 @@
       location: "Online via Zoom",
       image: "https://www.tum-venture-labs.de/transforms/images/Labs/Food-Agro-Biotech/Events/_1450x1450_crop_center-center_90_none/93089/SCI24055_AP-Pipelines-Hackathon-webinar-graphics_Enews.webp?v=1764032784",
       url: "https://gfi.org/event/alt-protein-pipelines-hackathons-as-innovation-and-career-catalysts/",
+      other_urls: ["https://www.tum-venture-labs.de/events/alt-protein-innovation-hackathon/"],
       date_hint: "Tuesday, October 1, 2024",
       series_id: nil
     }
@@ -94,6 +101,7 @@
       location: "Virtually connecting Singapore and Europe",
       image: "https://www.tum-venture-labs.de/transforms/images/Labs/Food-Agro-Biotech/Events/_1450x1450_crop_center-center_90_none/60775/Bite-sized-Innovations-Website-Bild.webp?v=1763990119",
       url: "https://utum.typeform.com/to/ccahqNyh",
+      other_urls: ["https://www.tum-venture-labs.de/events/bite-sized-innovations-hacking-the-future-of-alternative-protein/"],
       date_hint: "Thursday, June 20, 2024",
       series_id: nil
     }
@@ -105,6 +113,7 @@
       location: "TUM Newton Building, Freisinger Landstraße 52, Garching",
       image: "https://www.tum-venture-labs.de/transforms/images/Events/_1450x1450_crop_center-center_90_none/52247/MakeaTUM_Pilz.webp?v=1763990132",
       url: "https://utum.typeform.com/to/rUVuiyCr",
+      other_urls: ["https://www.tum-venture-labs.de/events/makeatum-bionics-hackathon-2/"],
       date_hint: "Wednesday, April 24, 2024",
       series_id: nil
     }

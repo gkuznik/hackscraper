@@ -120,6 +120,38 @@ defmodule HackScraper.EventsTest do
       assert hackathon.end_date == ~U[2025-11-11 22:55:00Z]
     end
 
+    test "create_hackathon/1 normalizes other_urls" do
+      attrs = %{
+        name: "some name",
+        url: "https://example.com/main",
+        other_urls:
+          "https://example.com/main\n https://example.com/other \n\nhttps://example.com/other",
+        start_date: ~U[2025-11-11 22:55:00Z],
+        end_date: ~U[2025-11-11 22:55:00Z]
+      }
+
+      assert {:ok, %Hackathon{} = hackathon} = Events.create_hackathon(attrs)
+      assert hackathon.url == "https://example.com/main"
+      assert hackathon.other_urls == ["https://example.com/other"]
+    end
+
+    test "create_hackathon/1 rejects invalid other_urls" do
+      attrs = %{
+        name: "some name",
+        url: "https://example.com/main",
+        other_urls: ["https://example.com/ok", "javascript:alert(1)"],
+        start_date: ~U[2025-11-11 22:55:00Z],
+        end_date: ~U[2025-11-11 22:55:00Z]
+      }
+
+      assert {:error, changeset} = Events.create_hackathon(attrs)
+      assert %{other_urls: [_]} = errors_on(changeset)
+    end
+
+    test "create_hackathon/1 defaults other_urls to an empty list" do
+      assert hackathon_fixture().other_urls == []
+    end
+
     test "create_hackathon/1 with invalid data returns error changeset" do
       assert {:error, %Ecto.Changeset{}} = Events.create_hackathon(@invalid_attrs)
     end

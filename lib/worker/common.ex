@@ -174,34 +174,120 @@ defmodule HackScraper.Worker.Common do
   end
 
   @doc """
-  hackathon with same URL -> human already checked it out -> no suggestion
+  All URLs of a scraped event: the primary `url` first, followed by `other_urls`.
+  """
+  def all_urls(event) do
+    [Map.get(event, :url) | Map.get(event, :other_urls) || []]
+    |> HackScraper.Validations.normalize_urls()
+  end
+
+  # makes sure `other_urls` is a clean list without the primary url
+  defp normalize_event(event) do
+    Map.put(
+      event,
+      :other_urls,
+      HackScraper.Validations.normalize_urls(Map.get(event, :other_urls) || [], event.url)
+    )
+  end
+
+  # all URLs (primary and secondary) of existing hackathons matching any of `urls`
+  defp known_hackathon_urls(urls) do
+    import Ecto.Query
+
+    HackScraper.Repo.all(
+      from h in Hackathon,
+        where: h.url in ^urls or fragment("? && ?", h.other_urls, ^urls),
+        select: {h.url, h.other_urls}
+    )
+    |> Enum.flat_map(fn {url, other_urls} -> [url | other_urls] end)
+    |> MapSet.new()
+  end
+
+  defp known?(event, known_urls), do: Enum.any?(all_urls(event), &MapSet.member?(known_urls, &1))
+
+  @doc """
+  hackathon with any same URL (primary or secondary) -> human already checked it out -> no suggestion
   suggestion with same URL created by us -> update fields
+  suggestion created by us sharing any URL and the start date -> merged into the new one
 
   returns number of inserted/updated suggestions
   """
   def upsert_suggestions([]), do: 0
 
   def upsert_suggestions(suggestions) do
-    import Ecto.Query
-
-    urls = Enum.map(suggestions, & &1.url)
-
-    known_urls =
-      HackScraper.Repo.all(from h in Hackathon, where: h.url in ^urls, select: h.url)
-      |> MapSet.new()
+    suggestions = Enum.map(suggestions, &normalize_event/1)
+    known_urls = suggestions |> Enum.flat_map(&all_urls/1) |> known_hackathon_urls()
 
     # also dedupe within the batch, Postgres refuses to upsert the same row twice
     new_suggestions =
       suggestions
-      |> Enum.reject(&MapSet.member?(known_urls, &1.url))
+      |> Enum.reject(&known?(&1, known_urls))
       |> Enum.uniq_by(&{&1.url, Map.get(&1, :start_date)})
 
+    {:ok, num} =
+      HackScraper.Repo.transaction(fn ->
+        new_suggestions = Enum.map(new_suggestions, &merge_existing_suggestions/1)
+        insert_suggestions(new_suggestions)
+      end)
+
+    num
+  end
+
+  # Existing bot suggestions for the same event (same start date, overlapping
+  # URLs) but stored under a different primary URL are folded into the new
+  # suggestion: their URLs are kept as `other_urls` and the row is re-keyed to
+  # the new primary URL (or deleted if a row with that key already exists), so
+  # the following upsert updates it instead of creating a duplicate.
+  defp merge_existing_suggestions(suggestion) do
+    import Ecto.Query
+
+    urls = all_urls(suggestion)
+    start_date = Map.get(suggestion, :start_date)
+
+    overlapping =
+      HackScraper.Repo.all(
+        from s in Suggestion,
+          where: s.creator_id == ^user_id(),
+          where: s.url in ^urls or fragment("? && ?", s.other_urls, ^urls),
+          where: fragment("? IS NOT DISTINCT FROM ?", s.start_date, ^start_date),
+          order_by: [asc: s.id]
+      )
+
+    case Enum.reject(overlapping, &(&1.url == suggestion.url)) do
+      [] ->
+        suggestion
+
+      stale ->
+        exact_match? = length(stale) != length(overlapping)
+        {keep, delete} = if exact_match?, do: {[], stale}, else: Enum.split(stale, 1)
+
+        for s <- delete, do: HackScraper.Repo.delete!(s)
+
+        for s <- keep do
+          s |> Ecto.Changeset.change(url: suggestion.url) |> HackScraper.Repo.update!()
+        end
+
+        old_urls = Enum.flat_map(stale, &[&1.url | &1.other_urls])
+
+        other_urls =
+          HackScraper.Validations.normalize_urls(
+            suggestion.other_urls ++ old_urls,
+            suggestion.url
+          )
+
+        Map.put(suggestion, :other_urls, other_urls)
+    end
+  end
+
+  defp insert_suggestions([]), do: 0
+
+  defp insert_suggestions(suggestions) do
     timestamp = DateTime.utc_now(:second)
     placeholders = %{timestamp: timestamp}
 
     with_placeholder =
       Enum.map(
-        new_suggestions,
+        suggestions,
         fn s ->
           Map.put(s, :inserted_at, {:placeholder, :timestamp})
           |> Map.put(:updated_at, {:placeholder, :timestamp})
@@ -222,18 +308,38 @@ defmodule HackScraper.Worker.Common do
   end
 
   @doc """
-  hackathon with same URL and start date -> human already checked it out -> don't insert/update
+  hackathon with same URL (primary or secondary) and start date -> human already checked it out -> don't insert/update
 
   returns number of inserted/updated hackathons
   """
   def upsert_hackathons([]), do: 0
 
   def upsert_hackathons(hackathons) do
+    import Ecto.Query
+
+    hackathons = Enum.map(hackathons, &normalize_event/1)
+    urls = Enum.flat_map(hackathons, &all_urls/1)
+
+    known =
+      HackScraper.Repo.all(
+        from h in Hackathon,
+          where: h.url in ^urls or fragment("? && ?", h.other_urls, ^urls),
+          select: {h.url, h.other_urls, h.start_date}
+      )
+      |> Enum.flat_map(fn {url, other_urls, start_date} ->
+        for u <- [url | other_urls], do: {u, start_date}
+      end)
+      |> MapSet.new()
+
     timestamp = DateTime.utc_now(:second)
     placeholders = %{timestamp: timestamp}
 
     with_placeholder =
       hackathons
+      |> Enum.reject(fn h ->
+        start_date = Map.get(h, :start_date)
+        Enum.any?(all_urls(h), &MapSet.member?(known, {&1, start_date}))
+      end)
       |> Enum.uniq_by(&{&1.url, Map.get(&1, :start_date)})
       |> Enum.map(fn h ->
         Map.put(h, :inserted_at, {:placeholder, :timestamp})

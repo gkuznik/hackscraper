@@ -255,6 +255,34 @@ defmodule HackScraperWeb.HackathonLiveTest do
       assert html =~ "some updated name"
     end
 
+    test "displays and edits other urls", %{conn: conn, hackathon: hackathon} do
+      {:ok, show_live, _html} =
+        log_in_user(conn, user_fixture(%{role: :editor}))
+        |> live(~p"/hackathons/#{hackathon}/show/edit")
+
+      assert show_live
+             |> form("#hackathon-form",
+               hackathon: %{other_urls: "https://example.com/a\nhttps://example.com/b"}
+             )
+             |> render_submit()
+
+      assert_patch(show_live, ~p"/hackathons/#{hackathon}")
+      html = render(show_live)
+      assert html =~ "https://example.com/a"
+      assert html =~ "https://example.com/b"
+
+      assert HackScraper.Events.get_hackathon!(hackathon.id).other_urls ==
+               ["https://example.com/a", "https://example.com/b"]
+
+      # the edit form shows them one per line
+      show_live |> element("a", "Edit") |> render_click()
+
+      assert show_live
+             |> element("#hackathon-form textarea[name='hackathon[other_urls]']")
+             |> render() =~
+               "https://example.com/a\nhttps://example.com/b"
+    end
+
     test "deletes suggestion when editing hackathon from show page", %{
       conn: conn,
       hackathon: hackathon

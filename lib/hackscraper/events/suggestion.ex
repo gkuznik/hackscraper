@@ -20,6 +20,7 @@ defmodule HackScraper.Events.Suggestion do
     field :location, :string
     field :image, :string
     field :url, :string
+    field :other_urls, {:array, :string}, default: []
     field :date_hint, :string
     field :start_date, :utc_datetime
     field :end_date, :utc_datetime
@@ -34,9 +35,10 @@ defmodule HackScraper.Events.Suggestion do
   @doc false
   def changeset(suggestion, attrs) do
     suggestion
-    |> cast(attrs, [
+    |> cast(split_other_urls(attrs), [
       :name,
       :url,
+      :other_urls,
       :image,
       :description,
       :location,
@@ -51,6 +53,7 @@ defmodule HackScraper.Events.Suggestion do
     |> validate_length(:name, max: 255)
     |> validate_length(:location, max: 255)
     |> validate_url(:url)
+    |> validate_other_urls()
     |> validate_url(:image, allow_relative: true)
     |> unsafe_validate_unique([:creator_id, :hackathon_id], HackScraper.Repo)
     |> unique_constraint([:creator_id, :hackathon_id])

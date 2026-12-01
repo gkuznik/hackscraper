@@ -91,7 +91,11 @@ defmodule HackScraper.Worker.TUMVentureLabs.AddInfo do
       |> Map.put(:location, location)
       |> Map.put(:image, extract_best_image(html))
 
-    suggestion = if actual_url, do: Map.put(map, :url, actual_url), else: map
+    # keep the TUM Venture Labs page as secondary URL (also used for deduplication)
+    suggestion =
+      if actual_url && actual_url != url,
+        do: map |> Map.put(:url, actual_url) |> Map.put(:other_urls, [url]),
+        else: map
 
     {:suggestions, [suggestion]}
   end
