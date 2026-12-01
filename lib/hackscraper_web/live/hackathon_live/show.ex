@@ -3,6 +3,7 @@ defmodule HackScraperWeb.HackathonLive.Show do
 
   import HackScraperWeb.LiveAuth
   alias HackScraper.Events
+  alias HackScraperWeb.OpenGraph
 
   on_mount {HackScraperWeb.UserAuth, :mount_current_user}
 
@@ -27,8 +28,8 @@ defmodule HackScraperWeb.HackathonLive.Show do
        socket
        |> assign(:page_title, page_title(socket.assigns.live_action, hackathon))
        |> assign(:og_title, hackathon.name)
-       |> assign(:og_description, og_description(hackathon.description))
-       |> assign(:og_image, og_image(hackathon.image))
+       |> assign(:og_description, OpenGraph.description(hackathon.description))
+       |> assign(:og_image, OpenGraph.image(hackathon.image))
        |> assign(:og_url, HackScraperWeb.Endpoint.url() <> ~p"/hackathons/#{hackathon.id}")
        |> assign(:hackathon, hackathon)
        |> assign(:suggestion, suggestion)}
@@ -36,37 +37,15 @@ defmodule HackScraperWeb.HackathonLive.Show do
   end
 
   @impl true
+  # the form patches back to this page, which reloads the hackathon in handle_params
   def handle_info({HackScraperWeb.HackathonLive.FormComponent, {:saved, _hackathon}}, socket) do
     {:noreply, socket}
   end
 
+  def handle_info({HackScraperWeb.HackathonLive.FormComponent, {:suggestion_deleted, _}}, socket) do
+    {:noreply, assign(socket, :suggestion, nil)}
+  end
+
   defp page_title(:show, hackathon), do: "Hackathon: " <> hackathon.name
   defp page_title(:edit, hackathon), do: "Edit " <> hackathon.name
-
-  defp og_description(nil), do: ""
-
-  defp og_description(description) do
-    if String.length(description) > 200 do
-      String.slice(description, 0, 200) <> "..."
-    else
-      description
-    end
-  end
-
-  defp og_image(nil) do
-    HackScraperWeb.Endpoint.url() <> "/images/logo.png"
-  end
-
-  defp og_image(image) do
-    cond do
-      String.starts_with?(image, ["http://", "https://"]) ->
-        image
-
-      String.starts_with?(image, "/") ->
-        HackScraperWeb.Endpoint.url() <> image
-
-      true ->
-        HackScraperWeb.Endpoint.url() <> "/" <> image
-    end
-  end
 end

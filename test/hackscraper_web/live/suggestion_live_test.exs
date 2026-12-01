@@ -118,6 +118,31 @@ defmodule HackScraperWeb.SuggestionLiveTest do
       refute has_element?(index_live, "#suggestions-#{suggestion.id}")
     end
 
+    test "reviewing suggestion for existing hackathon updates that hackathon", %{conn: conn} do
+      hackathon = hackathon_fixture()
+
+      suggestion =
+        suggestion_fixture(%{
+          hackathon_id: hackathon.id,
+          name: "Suggested Name",
+          location: "Suggested Location"
+        })
+
+      {:ok, show_live, _html} =
+        log_in_user(conn, user_fixture(%{role: :editor}))
+        |> live(~p"/suggestions/#{suggestion}/show/review")
+
+      show_live |> form("#hackathon-form") |> render_submit()
+
+      assert_redirect(show_live, ~p"/hackathons/#{hackathon}")
+
+      updated = HackScraper.Events.get_hackathon!(hackathon.id)
+      assert updated.name == "Suggested Name"
+      assert updated.location == "Suggested Location"
+      assert updated.start_date == suggestion.start_date
+      refute HackScraper.Repo.get(HackScraper.Events.Suggestion, suggestion.id)
+    end
+
     test "deletes suggestion in listing", %{conn: conn, suggestion: suggestion} do
       {:ok, index_live, _html} =
         log_in_user(conn, user_fixture(%{role: :editor})) |> live(~p"/suggestions")

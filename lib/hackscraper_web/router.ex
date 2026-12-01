@@ -23,7 +23,7 @@ defmodule HackScraperWeb.Router do
     pipe_through [:browser, :require_authenticated_user]
 
     live_session :require_authenticated,
-      on_mount: {HackScraperWeb.UserAuth, :mount_current_user} do
+      on_mount: {HackScraperWeb.UserAuth, :ensure_authenticated} do
       # user
       live "/suggestions", SuggestionLive.Index, :index
       live "/suggestions/:id", SuggestionLive.Show, :show

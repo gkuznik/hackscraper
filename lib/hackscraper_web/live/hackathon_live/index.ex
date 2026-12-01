@@ -52,17 +52,23 @@ defmodule HackScraperWeb.HackathonLive.Index do
     socket
     |> assign(:page_title, "New Hackathon")
     |> assign(:hackathon, %Hackathon{})
+    |> assign(:suggestion, nil)
   end
 
   defp apply_action(socket, :index, _params) do
     socket
     |> assign(:page_title, "Listing Hackathons")
     |> assign(:hackathon, nil)
+    |> assign(:suggestion, nil)
   end
 
   @impl true
   def handle_info({HackScraperWeb.HackathonLive.FormComponent, {:saved, hackathon}}, socket) do
     {:noreply, stream_insert(socket, :hackathons, hackathon)}
+  end
+
+  def handle_info({HackScraperWeb.HackathonLive.FormComponent, {:suggestion_deleted, _}}, socket) do
+    {:noreply, assign(socket, :suggestion, nil)}
   end
 
   @impl true

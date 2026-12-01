@@ -20,7 +20,12 @@ defmodule HackScraperWeb.UserLive.FormComponent do
       >
         <.input field={@form[:name]} type="text" label="Name" required />
         <.input field={@form[:email]} type="text" label="Email" required />
-        <.input field={@form[:password]} type="password" label="Password" required />
+        <.input
+          field={@form[:password]}
+          type="password"
+          label={if @action == :edit, do: "New password (leave empty to keep)", else: "Password"}
+          required={@action == :new}
+        />
         <.input
           field={@form[:role]}
           type="select"

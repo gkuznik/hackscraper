@@ -32,7 +32,7 @@ defmodule HackScraperWeb.SeriesLive.FormComponent do
   def mount(socket) do
     {:ok,
      socket
-     |> allow_upload(:image, auto_upload: true, accept: ["image/*"])}
+     |> HackScraperWeb.Uploads.allow_image_upload()}
   end
 
   @impl true
@@ -56,22 +56,13 @@ defmodule HackScraperWeb.SeriesLive.FormComponent do
   end
 
   def handle_event("save", %{"series" => series_params}, socket) do
-    uploads =
-      consume_uploaded_entries(socket, :image, fn %{path: path},
-                                                  %{uuid: uuid, client_name: client_name} ->
-        filename = "#{uuid}#{Path.extname(client_name)}"
-        dest = Path.join(Application.fetch_env!(:hackscraper, :uploads_dir), filename)
-        File.cp!(path, dest)
-        File.rm!(path)
-        {:ok, ~p"/uploads/#{filename}"}
-      end)
-
-    series_params =
-      if image = List.first(uploads),
-        do: Map.put(series_params, "image", image),
-        else: series_params
-
-    save_series(socket, socket.assigns.action, series_params)
+    # defense in depth, the parent LiveView only renders this form for editors
+    if HackScraper.Accounts.can_do?(socket.assigns.current_user, :editor) do
+      series_params = HackScraperWeb.Uploads.put_uploaded_image(socket, series_params)
+      save_series(socket, socket.assigns.action, series_params)
+    else
+      {:noreply, put_flash(socket, :error, "You are not authorized to edit series.")}
+    end
   end
 
   defp save_series(socket, :edit, series_params) do

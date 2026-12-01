@@ -27,12 +27,12 @@ defmodule HackScraper.Worker.UploadCleanerTest do
 
   describe "perform/1" do
     test "cleans unreferenced files and keeps referenced files", %{tmp_dir: tmp_dir} do
-      File.write!(Path.join(tmp_dir, "referenced_hackathon.jpg"), "hackathon image content")
-      File.write!(Path.join(tmp_dir, "referenced_series.jpg"), "series image content")
-      File.write!(Path.join(tmp_dir, "referenced_suggestion.jpg"), "suggestion image content")
-      File.write!(Path.join(tmp_dir, "unreferenced.jpg"), "unreferenced image content")
+      write_upload!(tmp_dir, "referenced_hackathon.jpg", "hackathon image content")
+      write_upload!(tmp_dir, "referenced_series.jpg", "series image content")
+      write_upload!(tmp_dir, "referenced_suggestion.jpg", "suggestion image content")
+      write_upload!(tmp_dir, "unreferenced.jpg", "unreferenced image content")
       # Special file to skip
-      File.write!(Path.join(tmp_dir, ".gitkeep"), "")
+      write_upload!(tmp_dir, ".gitkeep", "")
 
       # Create sub-directory to ensure it is skipped and not crashed on
       sub_dir = Path.join(tmp_dir, "some_sub_dir")
@@ -63,9 +63,9 @@ defmodule HackScraper.Worker.UploadCleanerTest do
     end
 
     test "handles URLs properly", %{tmp_dir: tmp_dir} do
-      File.write!(Path.join(tmp_dir, "relative.jpg"), "relative")
-      File.write!(Path.join(tmp_dir, "absolute.jpg"), "absolute")
-      File.write!(Path.join(tmp_dir, "unreferenced.jpg"), "unreferenced")
+      write_upload!(tmp_dir, "relative.jpg", "relative")
+      write_upload!(tmp_dir, "absolute.jpg", "absolute")
+      write_upload!(tmp_dir, "unreferenced.jpg", "unreferenced")
 
       # Create database records
       series_fixture(%{image: "/uploads/relative.jpg"})
@@ -83,5 +83,21 @@ defmodule HackScraper.Worker.UploadCleanerTest do
       assert File.exists?(Path.join(tmp_dir, "absolute.jpg"))
       refute File.exists?(Path.join(tmp_dir, "unreferenced.jpg"))
     end
+
+    test "keeps recently uploaded files that are not referenced yet", %{tmp_dir: tmp_dir} do
+      path = Path.join(tmp_dir, "fresh.jpg")
+      File.write!(path, "fresh")
+
+      assert :ok = UploadCleaner.perform(%Oban.Job{})
+
+      assert File.exists?(path)
+    end
+  end
+
+  # writes a file that is older than the cleaner's grace period
+  defp write_upload!(dir, name, content) do
+    path = Path.join(dir, name)
+    File.write!(path, content)
+    File.touch!(path, System.os_time(:second) - 4 * 60 * 60)
   end
 end

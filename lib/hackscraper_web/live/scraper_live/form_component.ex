@@ -31,7 +31,8 @@ defmodule HackScraperWeb.ScraperLive.FormComponent do
           field={@form[:series_id]}
           type="select"
           label="Series"
-          options={series_opts(@form[:series_id])}
+          prompt="No Series"
+          options={@series_options}
         />
         <:actions>
           <.button phx-disable-with="Saving...">Save Scraper</.button>
@@ -45,18 +46,14 @@ defmodule HackScraperWeb.ScraperLive.FormComponent do
     HackScraper.Worker.Common.workers() |> Map.keys()
   end
 
-  defp series_opts(series_id) do
-    [[key: "No Series", value: nil, selected: is_nil(series_id)]] ++
-      for ser <- HackScraper.Events.list_series() do
-        [key: ser.name, value: ser.id, selected: ser.id == series_id]
-      end
-  end
-
   @impl true
   def update(%{scraper: scraper} = assigns, socket) do
     {:ok,
      socket
      |> assign(assigns)
+     |> assign_new(:series_options, fn ->
+       Enum.map(HackScraper.Events.list_series(), &{&1.name, &1.id})
+     end)
      |> assign_new(:form, fn ->
        to_form(Scrapers.change_scraper(scraper))
      end)}

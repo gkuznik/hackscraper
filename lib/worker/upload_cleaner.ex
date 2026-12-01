@@ -21,8 +21,10 @@ defmodule HackScraper.Worker.UploadCleaner do
         Enum.each(files, fn file ->
           full_path = Path.join(uploads_dir, file)
 
-          # Skip directories and special files like .gitkeep / .gitignore
-          if not File.dir?(full_path) and file not in [".gitkeep", ".gitignore"] do
+          # Skip directories, special files like .gitkeep / .gitignore and fresh
+          # uploads whose form may not have been saved yet
+          if not File.dir?(full_path) and file not in [".gitkeep", ".gitignore"] and
+               not recent?(full_path) do
             unless MapSet.member?(referenced_files, file) do
               Logger.info("Deleting unreferenced upload file: #{file}")
 
@@ -39,6 +41,18 @@ defmodule HackScraper.Worker.UploadCleaner do
       {:error, reason} ->
         Logger.error("Failed to list uploads directory: #{inspect(reason)}")
         {:error, reason}
+    end
+  end
+
+  @grace_period_seconds 3 * 60 * 60
+
+  defp recent?(path) do
+    case File.stat(path, time: :posix) do
+      {:ok, %File.Stat{mtime: mtime}} ->
+        System.os_time(:second) - mtime < @grace_period_seconds
+
+      _ ->
+        false
     end
   end
 

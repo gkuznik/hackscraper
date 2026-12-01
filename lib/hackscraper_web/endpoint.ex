@@ -30,7 +30,8 @@ defmodule HackScraperWeb.Endpoint do
     from: {Application, :fetch_env!, [:hackscraper, :uploads_dir]},
     headers: [
       {"cache-control", "public, max-age=31536000"},
-      {"content-security-policy", "sandbox"}
+      {"content-security-policy", "sandbox"},
+      {"x-content-type-options", "nosniff"}
     ]
 
   # Code reloading can be explicitly enabled under the

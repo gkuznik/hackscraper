@@ -35,7 +35,11 @@
     <div class="sr-only">
       <.link navigate={~p"/users/#{user}"}>Show</.link>
     </div>
-    <.link :if={HackScraper.Accounts.can_do?(@current_user, user.role)} patch={~p"/users/#{user}/edit"} class="link">
+    <.link
+      :if={HackScraper.Accounts.can_do?(@current_user, user.role)}
+      patch={~p"/users/#{user}/edit"}
+      class="link"
+    >
       Edit
     </.link>
   </:action>

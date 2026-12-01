@@ -7,6 +7,7 @@ defmodule HackScraperWeb.HackathonLive.FormComponent do
   use HackScraperWeb, :live_component
 
   alias HackScraper.Events
+  alias HackScraper.Events.Hackathon
 
   @impl true
   def render(assigns) do
@@ -134,7 +135,8 @@ defmodule HackScraperWeb.HackathonLive.FormComponent do
           field={@form[:series_id]}
           type="select"
           label="Series"
-          options={series_opts(@form[:series_id])}
+          prompt="No Series"
+          options={@series_options}
         />
         <:actions>
           <.button phx-disable-with="Saving...">Save Hackathon</.button>
@@ -144,42 +146,49 @@ defmodule HackScraperWeb.HackathonLive.FormComponent do
     """
   end
 
-  defp series_opts(series_id) do
-    [[key: "No Series", value: nil, selected: is_nil(series_id)]] ++
-      for ser <- HackScraper.Events.list_series() do
-        [key: ser.name, value: ser.id, selected: ser.id == series_id]
-      end
-  end
-
   @impl true
   def mount(socket) do
     {:ok,
      socket
-     |> allow_upload(:image, auto_upload: true, accept: ["image/*"])}
+     |> HackScraperWeb.Uploads.allow_image_upload()
+     |> assign(scraping_url: nil, scraped_data: nil, scrape_error: nil)}
   end
 
   @impl true
   def update(assigns, socket) do
-    suggestion = assigns[:suggestion]
+    socket = assign(socket, assigns)
+    suggestion = socket.assigns[:suggestion]
 
-    data =
-      if suggestion do
-        {id, map} = Map.from_struct(suggestion) |> Map.pop(:hackathon_id)
-        map = if id, do: Map.put(map, :id, id), else: map
-        struct(HackScraper.Events.Hackathon, map)
-      else
-        assigns[:hackathon]
-      end
+    # `data` is always a real (or new) hackathon. Pending suggestion values are
+    # applied as changes on top of it, so saving as editor updates the actual
+    # hackathon with all suggested values.
+    socket =
+      socket
+      |> assign_new(:data, fn -> base_hackathon(socket.assigns[:hackathon], suggestion) end)
+      |> assign_new(:series_options, fn ->
+        Enum.map(Events.list_series(), &{&1.name, &1.id})
+      end)
 
-    {:ok,
-     socket
-     |> assign(assigns)
-     |> assign(data: data)
-     |> assign_new(:last_url, fn -> data.url || "" end)
-     |> assign_new(:scraping_url, fn -> nil end)
-     |> assign_new(:scraped_data, fn -> nil end)
-     |> assign_new(:scrape_error, fn -> nil end)
-     |> assign_new(:form, fn -> to_form(Events.change_hackathon(data)) end)}
+    socket =
+      socket
+      |> assign_new(:form, fn -> to_form(initial_changeset(socket.assigns.data, suggestion)) end)
+
+    {:ok, assign_new(socket, :last_url, fn -> socket.assigns.form[:url].value || "" end)}
+  end
+
+  defp base_hackathon(%Hackathon{} = hackathon, _suggestion), do: hackathon
+  defp base_hackathon(_, %{hackathon_id: id}) when not is_nil(id), do: Events.get_hackathon!(id)
+  defp base_hackathon(_, _), do: %Hackathon{}
+
+  defp initial_changeset(hackathon, nil), do: Events.change_hackathon(hackathon)
+
+  defp initial_changeset(hackathon, suggestion) do
+    attrs =
+      suggestion
+      |> Map.take(Hackathon.editable_fields())
+      |> Map.reject(fn {_key, value} -> is_nil(value) end)
+
+    Events.change_hackathon(hackathon, attrs)
   end
 
   @impl true
@@ -239,30 +248,19 @@ defmodule HackScraperWeb.HackathonLive.FormComponent do
   end
 
   def handle_event("delete-suggestion", _, socket) do
-    {:ok, _} = Events.delete_suggestion(socket.assigns.suggestion)
+    if suggestion = socket.assigns[:suggestion] do
+      {:ok, _} = Events.delete_suggestion(suggestion)
+      notify_parent({:suggestion_deleted, suggestion})
+    end
 
     {:noreply,
      socket
-     |> assign(:suggestion, nil)
-     |> assign(:form, to_form(Events.change_hackathon(socket.assigns.hackathon)))}
+     |> assign(suggestion: nil, sugg_hint: false)
+     |> assign(:form, to_form(Events.change_hackathon(socket.assigns.data)))}
   end
 
   def handle_event("save", %{"hackathon" => hackathon_params}, socket) do
-    uploads =
-      consume_uploaded_entries(socket, :image, fn %{path: path},
-                                                  %{uuid: uuid, client_name: client_name} ->
-        filename = "#{uuid}#{Path.extname(client_name)}"
-        dest = Path.join(Application.fetch_env!(:hackscraper, :uploads_dir), filename)
-        File.cp!(path, dest)
-        File.rm!(path)
-        {:ok, ~p"/uploads/#{filename}"}
-      end)
-
-    hackathon_params =
-      if image = List.first(uploads),
-        do: Map.put(hackathon_params, "image", image),
-        else: hackathon_params
-
+    hackathon_params = HackScraperWeb.Uploads.put_uploaded_image(socket, hackathon_params)
     save_hackathon(socket, socket.assigns.action, hackathon_params)
   end
 
@@ -271,6 +269,10 @@ defmodule HackScraperWeb.HackathonLive.FormComponent do
     {:noreply,
      socket
      |> assign(scraping_url: nil, scraped_data: suggestion, scrape_error: nil)}
+  end
+
+  def handle_async(:scrape_url, {:ok, {:suggestions, _}}, socket) do
+    {:noreply, assign(socket, scraping_url: nil, scraped_data: nil, scrape_error: "no result")}
   end
 
   def handle_async(:scrape_url, {:ok, {:error, reason}}, socket) do
@@ -316,7 +318,7 @@ defmodule HackScraperWeb.HackathonLive.FormComponent do
           {:noreply, assign(socket, form: to_form(changeset))}
       end
     else
-      suggestion = socket.assigns.suggestion
+      suggestion = socket.assigns[:suggestion]
 
       result =
         if suggestion do
@@ -325,7 +327,7 @@ defmodule HackScraperWeb.HackathonLive.FormComponent do
         else
           hackathon_params
           |> Map.put("creator_id", user.id)
-          |> Map.put("hackathon_id", socket.assigns.hackathon.id)
+          |> Map.put("hackathon_id", socket.assigns.data.id)
           |> Events.create_suggestion()
         end
 
@@ -361,7 +363,7 @@ defmodule HackScraperWeb.HackathonLive.FormComponent do
     else
       hackathon_params
       |> Map.put("creator_id", user.id)
-      |> Map.put("hackathon_id", socket.assigns.hackathon.id)
+      |> Map.put("hackathon_id", nil)
       |> Events.create_suggestion()
       |> case do
         {:ok, suggestion} ->
